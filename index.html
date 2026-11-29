@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOT GAME</title>
+  <title>ডট গেম, টিক ট্যাক টো ও 3D বেঞ্চ পেন ফাইট</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -14,23 +14,21 @@
     :root {
       --bg-color: #070b14;
       --bg-image: none;
-      --card-bg: rgba(15, 23, 42, 0.84);
+      --card-bg: rgba(15, 23, 42, 0.86);
       --card-border: rgba(148, 163, 184, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --surface-bg: rgba(9, 14, 26, 0.72);
       --btn-bg: rgba(30, 41, 59, 0.78);
       --btn-border: rgba(148, 163, 184, 0.24);
-      --accent-purple: #a855f7;
-      --accent-yellow: #eab308;
     }
     body.day {
-      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.9);
       --card-border: rgba(15, 23, 42, 0.12);
       --text-main: #0f172a;
       --text-muted: #475569;
-      --surface-bg: rgba(241, 245, 249, 0.85);
-      --btn-bg: rgba(255, 255, 255, 0.9);
+      --surface-bg: rgba(241, 245, 249, 0.86);
+      --btn-bg: rgba(255, 255, 255, 0.92);
       --btn-border: rgba(15, 23, 42, 0.16);
     }
     body {
@@ -56,7 +54,7 @@
     }
     .wrap {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       margin: auto 0;
     }
     .top-bar {
@@ -82,8 +80,10 @@
     }
     .purple { color: #c084fc; font-weight: 700; }
     .yellow { color: #facc15; font-weight: 700; }
+    .cyan { color: #22d3ee; font-weight: 700; }
     body.day .purple { color: #7e22ce; }
     body.day .yellow { color: #a16207; }
+    body.day .cyan { color: #0e7490; }
 
     .btn {
       border: 1px solid var(--btn-border);
@@ -118,11 +118,85 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.38),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(16px);
+    }
+
+    .game-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 520px) {
+      .game-hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .game-choice-card {
+      text-align: left;
+      background: var(--surface-bg);
+      border: 2px solid var(--btn-border);
+      border-radius: 16px;
+      padding: 13px 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .game-choice-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(168, 85, 247, 0.55);
+    }
+    .game-choice-card.active.dots {
+      border-color: #a855f7;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.22), rgba(15, 23, 42, 0.85));
+      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.25);
+    }
+    .game-choice-card.active.ttt {
+      border-color: #eab308;
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.2), rgba(15, 23, 42, 0.85));
+      box-shadow: 0 10px 24px rgba(234, 179, 8, 0.22);
+    }
+    .game-choice-card.active.pen {
+      border-color: #06b6d4;
+      background: linear-gradient(145deg, rgba(6, 182, 212, 0.22), rgba(15, 23, 42, 0.85));
+      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.24);
+    }
+    body.day .game-choice-card.active.dots {
+      background: rgba(168, 85, 247, 0.14);
+    }
+    body.day .game-choice-card.active.ttt {
+      background: rgba(234, 179, 8, 0.16);
+    }
+    body.day .game-choice-card.active.pen {
+      background: rgba(6, 182, 212, 0.16);
+    }
+    .game-choice-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .game-choice-card.active .game-choice-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+    }
+    .game-choice-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 3px;
+    }
+    .game-choice-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
     label {
@@ -219,6 +293,40 @@
     }
     body.day .preset-btn.active {
       color: #581c87;
+    }
+
+    .pen-style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pen-style-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pen-style-btn span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .pen-style-btn.active {
+      border-color: #06b6d4;
+      background: rgba(6, 182, 212, 0.22);
+      color: #cffafe;
+    }
+    body.day .pen-style-btn.active {
+      color: #0e7490;
     }
 
     .slider-row {
@@ -440,6 +548,84 @@
       display: block;
       border-radius: 14px;
       cursor: pointer;
+      touch-action: none;
+    }
+
+    .ttt-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 400px;
+      margin: 0 auto;
+    }
+    .ttt-cell {
+      border-radius: 16px;
+      border: 1.5px solid var(--btn-border);
+      background: var(--surface-bg);
+      color: var(--text-main);
+      font-size: 52px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .ttt-cell:hover:not(:disabled) {
+      transform: scale(1.02);
+      border-color: rgba(168, 85, 247, 0.6);
+    }
+    .ttt-cell.win-cell {
+      background: rgba(234, 179, 8, 0.24);
+      border-color: #eab308;
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.32);
+    }
+
+    .pen-controls-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-bg);
+      border: 1px solid var(--card-border);
+    }
+    .pen-mini-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pen-mini-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pen-mini-btn.active {
+      border-color: #06b6d4;
+      background: rgba(6, 182, 212, 0.25);
+      color: #cffafe;
+    }
+    body.day .pen-mini-btn.active {
+      color: #0e7490;
+    }
+
+    .pen-help {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+      line-height: 1.45;
     }
 
     .footer-btns {
@@ -450,7 +636,6 @@
       flex-wrap: wrap;
     }
 
-    /* Congratulation Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -537,8 +722,8 @@
   <div class="wrap">
     <div class="top-bar">
       <div>
-        <h1 class="title">DOT GAME</h1>
-        <div class="sub">আপনার লাইনের রং: <span class="purple">বেগুনী</span> • কম্পিউটারের লাইনের রং: <span class="yellow">হলুদ</span></div>
+        <h1 id="mainTitle" class="title">ডট গেম, টিক ট্যাক টো ও 3D বেঞ্চ পেন ফাইট</h1>
+        <div id="mainSub" class="sub">১টি গেইম বেছে নিন: <span class="purple">Dots &amp; Boxes</span>, <span class="yellow">Tic Tac Toe</span> বা <span class="cyan">3D Bench Pen Fight</span></div>
       </div>
       <div style="display:flex;gap:8px;">
         <button id="themeBtn" type="button" class="btn" onclick="toggleTheme()">☀️ Day</button>
@@ -548,27 +733,67 @@
 
     <!-- MAIN MENU -->
     <div id="menuView" class="card">
+      <div class="game-hub-grid">
+        <button id="hubDots" type="button" class="game-choice-card active dots" onclick="selectGameType('dots')">
+          <span class="game-choice-badge">১ম গেইম</span>
+          <div class="game-choice-title">Dots &amp; Boxes</div>
+          <div class="game-choice-desc">লাইন টেনে বক্স দখল করুন, বোনাস চাল নিন</div>
+        </button>
+        <button id="hubTtt" type="button" class="game-choice-card ttt" onclick="selectGameType('ttt')">
+          <span class="game-choice-badge">২য় গেইম (৩×৩)</span>
+          <div class="game-choice-title">Tic Tac Toe</div>
+          <div class="game-choice-desc">X / O মিলিয়ে লাইন গড়ুন, হার্ড AIসহ</div>
+        </button>
+        <button id="hubPen" type="button" class="game-choice-card pen" onclick="selectGameType('pen')">
+          <span class="game-choice-badge">3D বেঞ্চ</span>
+          <div class="game-choice-title">3D Pen Fight</div>
+          <div class="game-choice-desc">3D কাঠের বেঞ্চে 3D কলম ফাইট ও কলম চেঞ্জ</div>
+        </button>
+      </div>
+
       <label for="nameInput">আপনার নাম</label>
       <input id="nameInput" type="text" maxlength="16" placeholder="যেমন: লাবিব" />
 
       <div class="tabs">
         <button id="tCreate" type="button" class="tab-btn active" onclick="setTab('create')">➕ রুম তৈরি</button>
-        <button id="tJoin" type="button" class="tab-btn" onclick="setTab('join')">🔗 রুমে যোগদান</button>
-        <button id="tMulti" type="button" class="tab-btn" onclick="setTab('multi')">👥 একই ডিভাইসে খেলুন</button>
+        <button id="tJoin" type="button" class="tab-btn" onclick="setTab('join')">🔗 রুম যোগদান</button>
+        <button id="tMulti" type="button" class="tab-btn" onclick="setTab('multi')">👥 লোকাল প্লেয়ার</button>
         <button id="tAi" type="button" class="tab-btn" onclick="setTab('ai')">🤖 কম্পিউটার</button>
       </div>
 
-      <!-- Custom Background & Option Page Color -->
+      <!-- Pen Style Changer in Menu -->
+      <div id="penStylePanel" class="panel-box" style="display:none;">
+        <div style="font-size:12px;font-weight:800;">কলম চেঞ্জ করুন (3D Pen Style)</div>
+        <div class="pen-style-grid">
+          <button id="penOptBallpoint" type="button" class="pen-style-btn active" onclick="setPenStyle('ballpoint')">
+            🖊️ Ballpoint Pen
+            <span>ব্যালেন্সড ও স্মুথ</span>
+          </button>
+          <button id="penOptGel" type="button" class="pen-style-btn" onclick="setPenStyle('gel')">
+            ✒️ Gel Pen
+            <span>দ্রুত গতি ও স্লাইড</span>
+          </button>
+          <button id="penOptFountain" type="button" class="pen-style-btn" onclick="setPenStyle('fountain')">
+            🖋️ Fountain Pen
+            <span>লম্বা ও ভারী আঘাত</span>
+          </button>
+          <button id="penOptMarker" type="button" class="pen-style-btn" onclick="setPenStyle('marker')">
+            🖍️ Marker Pen
+            <span>মোটা বডি ও হাই ড্যামেজ</span>
+          </button>
+        </div>
+      </div>
+
       <div class="panel-box">
         <div style="font-size:12px;font-weight:800;margin-bottom:6px;">মেনু ও অপশন কালার / ব্যাকগ্রাউন্ড</div>
         <div class="bg-controls">
           <div class="color-pick-wrap">
             <span>BG:</span>
-            <input id="bgColorPicker" type="color" value="#090d16" oninput="applyCustomColor(this.value)" />
+            <input id="bgColorPicker" type="color" value="#070b14" oninput="applyCustomColor(this.value)" />
           </div>
           <div class="color-pick-wrap">
             <span>অপশন পেইজ:</span>
-            <input id="pageColorPicker" type="color" value="#111827" oninput="applyOptionPageColor(this.value)" />
+            <input id="pageColorPicker" type="color" value="#0f172a" oninput="applyOptionPageColor(this.value)" />
           </div>
           <label class="file-label" for="bgImageInput">🖼️ ছবি</label>
           <input id="bgImageInput" type="file" accept="image/*" style="display:none;" onchange="applyCustomImage(event)" />
@@ -600,14 +825,14 @@
       <div id="timerPanel" class="panel-box timer-row">
         <div>
           <div style="font-size:12px;font-weight:800;">প্রতি চালের টাইমার (সেকেন্ড)</div>
-          <div style="font-size:11px;color:var(--text-muted);">সময় শেষ হলে অটোমেটিক চাল দেওয়া হবে</div>
+          <div style="font-size:11px;color:var(--text-muted);">সময় শেষ হলে অটোমেটিক চাল দেওয়া হবে</div>
         </div>
         <input id="timerInput" type="number" min="3" max="300" value="15" />
       </div>
 
       <div id="pCreate">
-        <button type="button" class="primary-btn" onclick="createRoom()">নতুন রুম তৈরি করুন</button>
-        <div style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px;">৫-সংখ্যার কোড তৈরি করে বন্ধুর সাথে শেয়ার করুন। ২য় প্লেয়ার এলে টাইমার শুরু হবে।</div>
+        <button id="createBtn" type="button" class="primary-btn" onclick="createRoom()">নতুন রুম তৈরি করুন</button>
+        <div style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px;">৫-সংখ্যার কোড তৈরি করে বন্ধুর সাথে শেয়ার করুন। ২য় প্লেয়ার এলে টাইমার শুরু হবে।</div>
       </div>
 
       <div id="pJoin" style="display:none;">
@@ -617,14 +842,14 @@
       </div>
 
       <div id="pMulti" style="display:none;">
-        <label>প্লেয়ার সিলেক্ট করুন</label>
+        <label>একই ডিভাইসে কয়জন খেলবেন?</label>
         <div class="presets" style="grid-template-columns:repeat(3,1fr);">
           <button id="cnt2" type="button" class="preset-btn active" onclick="setPlayerCount(2)">২ জন</button>
           <button id="cnt3" type="button" class="preset-btn" onclick="setPlayerCount(3)">৩ জন</button>
           <button id="cnt4" type="button" class="preset-btn" onclick="setPlayerCount(4)">৪ জন</button>
         </div>
         <div id="multiNamesBox" style="margin-top:8px;"></div>
-        <button type="button" class="primary-btn" style="margin-top:6px;" onclick="startLocalMulti()">খেলা শুরু করুন</button>
+        <button type="button" class="primary-btn" style="margin-top:6px;" onclick="startLocalMulti()">একসাথে খেলা শুরু করুন</button>
       </div>
 
       <div id="pAi" style="display:none;">
@@ -632,22 +857,22 @@
         <div class="ai-row">
           <button id="lvlEasy" type="button" class="ai-lvl" onclick="setAi('easy')">সহজ</button>
           <button id="lvlMedium" type="button" class="ai-lvl" onclick="setAi('medium')">মাঝারি</button>
-          <button id="lvlHard" type="button" class="ai-lvl active" onclick="setAi('hard')">কঠিন</button>
+          <button id="lvlHard" type="button" class="ai-lvl active" onclick="setAi('hard')">অনেক কঠিন</button>
         </div>
-        <button type="button" class="primary-btn ai-btn" onclick="startAi()">খেলা শুরু করুন</button>
+        <button type="button" class="primary-btn ai-btn" onclick="startAi()">কম্পিউটারের সাথে খেলা শুরু করুন</button>
       </div>
 
       <div id="errBox" class="err-msg"></div>
     </div>
 
-    <!-- GAME -->
+    <!-- GAME VIEW -->
     <div id="gameView">
       <div id="roomBar" class="card room-bar">
         <div>
           রুম কোড: <strong id="roomCodeText" style="color:#eab308;letter-spacing:2px;">-----</strong>
           <button type="button" class="btn" style="padding:4px 8px;font-size:11px;margin-left:6px;" onclick="copyCode()">কপি</button>
         </div>
-        <div id="roomStatusText" style="color:var(--text-muted);">অপেক্ষমান...</div>
+        <div id="roomStatusText" style="color:var(--text-muted);">২য় প্লেয়ারের অপেক্ষায়...</div>
       </div>
 
       <div id="scoresGrid" class="scores-grid"></div>
@@ -659,11 +884,26 @@
       </div>
 
       <div class="card" style="padding:12px;">
-        <canvas id="board" width="460" height="460"></canvas>
+        <canvas id="board" width="480" height="470"></canvas>
+        <div id="tttBoard" class="ttt-board" style="display:none;"></div>
+
+        <div id="penControlsBar" class="pen-controls-bar">
+          <span style="font-size:11.5px;font-weight:800;">কলম চেঞ্জ:</span>
+          <div class="pen-mini-pills">
+            <button id="miniPenBallpoint" type="button" class="pen-mini-btn active" onclick="setPenStyle('ballpoint')">Ballpoint</button>
+            <button id="miniPenGel" type="button" class="pen-mini-btn" onclick="setPenStyle('gel')">Gel</button>
+            <button id="miniPenFountain" type="button" class="pen-mini-btn" onclick="setPenStyle('fountain')">Fountain</button>
+            <button id="miniPenMarker" type="button" class="pen-mini-btn" onclick="setPenStyle('marker')">Marker</button>
+          </div>
+        </div>
+
+        <div id="penHelp" class="pen-help" style="display:none;">
+          3D কাঠের বেঞ্চে নিজের 3D কলম টেনে পেছনে নিন ও ছেড়ে দিন। বেঞ্চের বাইরে পড়ে গেলে বা HP ০ হলে প্রতিপক্ষ জিতবে!
+        </div>
       </div>
 
       <div class="footer-btns">
-        <button type="button" class="btn" onclick="backMenu()">← মেনু</button>
+        <button type="button" class="btn" onclick="backMenu()">← মেনু / গেইম বদলান</button>
         <button id="pauseBtn" type="button" class="btn" onclick="togglePause()">⏸️ Pause</button>
         <button type="button" class="btn" onclick="restartMatch()">🔄 আবার খেলুন</button>
       </div>
@@ -674,19 +914,19 @@
   <div id="congratsModal" class="modal-backdrop">
     <div class="congrats-card">
       <div style="font-size:42px;line-height:1;margin-bottom:8px;">🏆</div>
-      <h2 id="winnerAnnouncement" class="congrats-title-line">অভিনন্দন প্লেয়ার জিতেছেন</h2>
+      <h2 id="winnerAnnouncement" class="congrats-title-line">অভিনন্দন প্লেয়ার জিতেছেন</h2>
       <div id="modalScoreSummary" class="modal-score-summary"></div>
       <div class="modal-actions">
         <button type="button" class="btn" style="flex:1;" onclick="backMenu()">মেনু</button>
         <button type="button" class="primary-btn" style="flex:1;padding:10px;font-size:13px;" onclick="restartMatch()">আবার খেলুন</button>
       </div>
     </div>
-    <div class="modal-made-by">MADE BY LABIB AL AHSAN</div>
+    <div class="modal-made-by">MADE BY LABIB</div>
   </div>
 
-  <footer class="made-by">MADE BY LABIB AL AHSAN</footer>
+  <footer class="made-by">MADE BY LABIB</footer>
 
-  <div id="toast" class="toast">কপি করা হয়েছে!</div>
+  <div id="toast" class="toast">কপি করা হয়েছে!</div>
 
   <script type="module">
     try {
@@ -713,16 +953,26 @@
 
   <script>
     const PLAYER_PALETTE = [
-      { stroke: '#a855f7', fill: 'rgba(168, 85, 247, 0.28)', darkText: '#581c87', lightText: '#f3e8ff' },
-      { stroke: '#eab308', fill: 'rgba(234, 179, 8, 0.28)', darkText: '#713f12', lightText: '#fef9c3' },
-      { stroke: '#06b6d4', fill: 'rgba(6, 182, 212, 0.28)', darkText: '#155e75', lightText: '#cffafe' },
-      { stroke: '#f43f5e', fill: 'rgba(244, 63, 94, 0.28)', darkText: '#9f1239', lightText: '#ffe4e6' }
+      { stroke: '#a855f7', dark: '#6b21a8', light: '#e9d5ff', fill: 'rgba(168, 85, 247, 0.28)', darkText: '#581c87', lightText: '#f3e8ff', symbol: 'X' },
+      { stroke: '#eab308', dark: '#a16207', light: '#fef08a', fill: 'rgba(234, 179, 8, 0.28)', darkText: '#713f12', lightText: '#fef9c3', symbol: 'O' },
+      { stroke: '#06b6d4', dark: '#0e7490', light: '#a5f3fc', fill: 'rgba(6, 182, 212, 0.28)', darkText: '#155e75', lightText: '#cffafe', symbol: '▲' },
+      { stroke: '#f43f5e', dark: '#be123c', light: '#fecdd3', fill: 'rgba(244, 63, 94, 0.28)', darkText: '#9f1239', lightText: '#ffe4e6', symbol: '◆' }
     ];
 
+    const PEN_SPECS = {
+      ballpoint: { name: 'Ballpoint', len: 46, thick: 13, radius: 17, speedMult: 1.0, dmgMult: 1.0, friction: 0.16 },
+      gel:       { name: 'Gel Pen',   len: 44, thick: 12, radius: 16, speedMult: 1.16, dmgMult: 0.92, friction: 0.22 },
+      fountain:  { name: 'Fountain',  len: 52, thick: 14, radius: 18, speedMult: 0.95, dmgMult: 1.25, friction: 0.14 },
+      marker:    { name: 'Marker',    len: 48, thick: 18, radius: 20, speedMult: 0.92, dmgMult: 1.35, friction: 0.13 }
+    };
+
+    let selectedGame = 'dots'; // 'dots' | 'ttt' | 'pen'
+    let selectedPenStyle = 'ballpoint';
+    let activeTab = 'create';
     let isDay = false;
     let soundOn = true;
     let aiLevel = 'hard';
-    let mode = null; // 'ai' | 'online' | 'local'
+    let mode = null;
     let localPlayerCount = 2;
     let players = [];
     let myRole = 1;
@@ -733,6 +983,10 @@
 
     let rows = 4;
     let cols = 4;
+    const tttSize = 3;
+    let tttCells = Array(9).fill(0);
+    let tttWinIndices = [];
+
     let hEdges = {};
     let vEdges = {};
     let boxes = {};
@@ -740,7 +994,6 @@
     let gameEnded = false;
     let isPaused = false;
     let waitingForSecondPlayer = false;
-    let metrics = { pad: 34, cell: 56 };
 
     let customTurnSeconds = 15;
     let timeLeft = 15;
@@ -749,8 +1002,20 @@
     let edgeAnimStart = 0;
     let animFrameId = null;
 
+    // 3D Wooden Bench Pen Fight state
+    const PEN_W = 480;
+    const PEN_H = 470;
+    const BENCH = { x: 42, y: 34, w: 396, h: 332, plankDepth: 22, legHeight: 46 };
+    let pens = [];
+    let penMoving = false;
+    let penWinnerId = null;
+    let penDrag = null;
+    let penRafId = null;
+    let lastPenFrameTime = 0;
+
     const canvas = document.getElementById('board');
     const ctx = canvas.getContext('2d');
+    const tttBoardEl = document.getElementById('tttBoard');
 
     function showErr(msg) {
       const box = document.getElementById('errBox');
@@ -768,6 +1033,58 @@
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function updateGridPanelVisibility() {
+      const panel = document.getElementById('gridPanel');
+      const penPanel = document.getElementById('penStylePanel');
+      panel.style.display = (selectedGame === 'dots' && activeTab !== 'join') ? 'block' : 'none';
+      penPanel.style.display = (selectedGame === 'pen') ? 'block' : 'none';
+    }
+
+    function setPenStyle(styleKey) {
+      if (!PEN_SPECS[styleKey]) return;
+      selectedPenStyle = styleKey;
+
+      ['ballpoint', 'gel', 'fountain', 'marker'].forEach(k => {
+        const cap = k[0].toUpperCase() + k.slice(1);
+        const menuBtn = document.getElementById('penOpt' + cap);
+        const miniBtn = document.getElementById('miniPen' + cap);
+        if (menuBtn) menuBtn.classList.toggle('active', k === styleKey);
+        if (miniBtn) miniBtn.classList.toggle('active', k === styleKey);
+      });
+
+      const spec = PEN_SPECS[styleKey];
+      for (const p of pens) {
+        p.style = styleKey;
+        p.radius = spec.radius;
+      }
+
+      showToast(`কলম বদলানো হয়েছে: ${spec.name}`);
+      if (selectedGame === 'pen') {
+        drawPenArena();
+      }
+    }
+
+    function selectGameType(gameType) {
+      selectedGame = gameType;
+      document.getElementById('hubDots').classList.toggle('active', gameType === 'dots');
+      document.getElementById('hubTtt').classList.toggle('active', gameType === 'ttt');
+      document.getElementById('hubPen').classList.toggle('active', gameType === 'pen');
+
+      if (gameType === 'dots') {
+        document.getElementById('mainTitle').textContent = 'ডট গেম (Dots & Boxes)';
+        document.getElementById('mainSub').innerHTML = 'আপনি: <span class="purple">বেগুনী</span> • কম্পিউটার: <span class="yellow">হলুদ</span>';
+        syncSliders();
+      } else if (gameType === 'ttt') {
+        document.getElementById('mainTitle').textContent = 'টিক ট্যাক টো (Tic Tac Toe 3×3)';
+        document.getElementById('mainSub').innerHTML = 'X: <span class="purple">বেগুনী</span> • O: <span class="yellow">হলুদ</span> • বোর্ড: ৩×৩';
+      } else {
+        document.getElementById('mainTitle').textContent = '3D বেঞ্চ পেন ফাইট (3D Bench Pen Fight)';
+        document.getElementById('mainSub').innerHTML = '3D কাঠের বেঞ্চে 3D কলম ফাইট • <span class="cyan">সবকিছু 3D ও কলম চেঞ্জ</span>';
+      }
+      updateGridPanelVisibility();
+      showErr('');
     }
 
     function applyCustomColor(hex) {
@@ -794,7 +1111,7 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         document.documentElement.style.setProperty('--bg-image', `url("${e.target.result}")`);
-        showToast('ব্যাকগ্রাউন্ডে ছবি যুক্ত হয়েছে!');
+        showToast('ব্যাকগ্রাউন্ড ছবি যুক্ত হয়েছে!');
       };
       reader.readAsDataURL(file);
     }
@@ -809,7 +1126,7 @@
       document.getElementById('bgColorPicker').value = nextBg;
       document.getElementById('pageColorPicker').value = nextCard;
       document.getElementById('bgImageInput').value = '';
-      showToast('কালার ও ব্যাকগ্রাউন্ড রিসেট হয়েছে!');
+      showToast('কালার ও ব্যাকগ্রাউন্ড রিসেট হয়েছে!');
     }
 
     function toggleTheme() {
@@ -823,7 +1140,9 @@
         document.documentElement.style.setProperty('--bg-color', nextBg);
         document.getElementById('bgColorPicker').value = nextBg;
       }
-      drawBoard();
+      if (selectedGame === 'dots') drawBoard();
+      else if (selectedGame === 'ttt') renderTttBoard();
+      else drawPenArena();
     }
 
     function toggleSound() {
@@ -869,12 +1188,13 @@
     }
 
     function setTab(tab) {
+      activeTab = tab;
       showErr('');
       ['create', 'join', 'multi', 'ai'].forEach(k => {
         document.getElementById('t' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === tab);
         document.getElementById('p' + k[0].toUpperCase() + k.slice(1)).style.display = k === tab ? 'block' : 'none';
       });
-      document.getElementById('gridPanel').style.display = tab === 'join' ? 'none' : 'block';
+      updateGridPanelVisibility();
       if (tab === 'multi') renderMultiNameInputs();
     }
 
@@ -919,6 +1239,10 @@
     function stopTimers() {
       clearTimeout(aiTimer);
       clearInterval(countdownInterval);
+      if (penRafId) {
+        cancelAnimationFrame(penRafId);
+        penRafId = null;
+      }
       aiTimer = null;
       countdownInterval = null;
     }
@@ -939,12 +1263,15 @@
         clearInterval(countdownInterval);
         clearTimeout(aiTimer);
         aiTimer = null;
-        showToast('খেলা Pause করা হয়েছে');
+        showToast('খেলা Pause করা হয়েছে');
       } else {
-        showToast('খেলা আবার শুরু হয়েছে');
+        showToast('খেলা আবার শুরু হয়েছে');
         startCountdownOnly();
-        if (mode === 'ai' && turn === 2) {
-          aiTimer = setTimeout(aiMove, 1000);
+        if (selectedGame === 'pen' && penMoving) {
+          lastPenFrameTime = performance.now();
+          penRafId = requestAnimationFrame(stepPenPhysics);
+        } else if (mode === 'ai' && turn === 2 && !penMoving) {
+          aiTimer = setTimeout(aiMove, 700);
         }
       }
       updateHeader();
@@ -989,31 +1316,76 @@
 
     async function autoMoveOnTimeout() {
       if (gameEnded || isPaused || waitingForSecondPlayer) return;
-      const moves = getAllAvailableMoves();
-      if (!moves.length) return;
-
       const shouldAuto =
         (mode === 'ai' && turn === 1) ||
         (mode === 'online' && turn === myRole) ||
         (mode === 'local');
 
-      if (shouldAuto) {
-        const pick = moves[Math.floor(Math.random() * moves.length)];
-        showToast('সময় শেষ! অটোমেটিক চাল দেওয়া হয়েছে।');
-        await doMove(pick.type, pick.r, pick.c, turn);
-      } else {
+      if (!shouldAuto) {
         resetTurnClock();
+        return;
       }
+
+      if (selectedGame === 'dots') {
+        const moves = getAllAvailableMoves();
+        if (!moves.length) return;
+        const pick = moves[Math.floor(Math.random() * moves.length)];
+        showToast('সময় শেষ! অটোমেটিক চাল দেওয়া হয়েছে।');
+        await doMove(pick.type, pick.r, pick.c, turn);
+      } else if (selectedGame === 'ttt') {
+        const emptyIdx = tttCells.map((v, idx) => (v === 0 ? idx : -1)).filter(i => i !== -1);
+        if (!emptyIdx.length) return;
+        const pickIdx = emptyIdx[Math.floor(Math.random() * emptyIdx.length)];
+        showToast('সময় শেষ! অটোমেটিক চাল দেওয়া হয়েছে।');
+        await doTttMove(pickIdx, turn);
+      } else if (selectedGame === 'pen' && !penMoving) {
+        showToast('সময় শেষ! অটোমেটিক 3D কলম ছোড়া হচ্ছে।');
+        launchRandomPenForTurn(turn);
+      }
+    }
+
+    function initPensForMatch(playerList) {
+      const count = Math.min(playerList.length, 4);
+      const spec = PEN_SPECS[selectedPenStyle] || PEN_SPECS.ballpoint;
+      const slots = [
+        { x: BENCH.x + BENCH.w * 0.5, y: BENCH.y + BENCH.h - 58, angle: -Math.PI / 2 },
+        { x: BENCH.x + BENCH.w * 0.5, y: BENCH.y + 58, angle: Math.PI / 2 },
+        { x: BENCH.x + 76, y: BENCH.y + BENCH.h * 0.5, angle: 0 },
+        { x: BENCH.x + BENCH.w - 76, y: BENCH.y + BENCH.h * 0.5, angle: Math.PI }
+      ];
+      pens = [];
+      for (let i = 0; i < count; i++) {
+        const p = playerList[i];
+        pens.push({
+          id: p.id,
+          name: p.name,
+          x: slots[i].x,
+          y: slots[i].y,
+          vx: 0,
+          vy: 0,
+          zLift: 0,
+          angle: slots[i].angle,
+          radius: spec.radius,
+          style: selectedPenStyle,
+          hp: 100,
+          alive: true
+        });
+      }
+      penMoving = false;
+      penWinnerId = null;
+      penDrag = null;
     }
 
     function resetState(r, c, playerList, waitP2 = false) {
       stopTimers();
       rows = r;
       cols = c;
-      players = playerList.map(p => ({ ...p, score: 0 }));
+      players = playerList.map(p => ({ ...p, score: p.score || 0 }));
       hEdges = {};
       vEdges = {};
       boxes = {};
+      tttCells = Array(9).fill(0);
+      tttWinIndices = [];
       turn = 1;
       lastEdge = null;
       gameEnded = false;
@@ -1023,16 +1395,36 @@
       customTurnSeconds = getCustomTimerValue();
       timeLeft = customTurnSeconds;
       document.getElementById('congratsModal').classList.remove('show');
+      initPensForMatch(players);
     }
 
     function openGameView() {
       document.getElementById('menuView').style.display = 'none';
       document.getElementById('gameView').style.display = 'block';
       document.getElementById('roomBar').style.display = mode === 'online' ? 'flex' : 'none';
+      document.getElementById('penHelp').style.display = selectedGame === 'pen' ? 'block' : 'none';
+      document.getElementById('penControlsBar').style.display = selectedGame === 'pen' ? 'flex' : 'none';
+
+      if (selectedGame === 'dots') {
+        canvas.style.display = 'block';
+        tttBoardEl.style.display = 'none';
+        drawBoard();
+      } else if (selectedGame === 'ttt') {
+        canvas.style.display = 'none';
+        tttBoardEl.style.display = 'grid';
+        renderTttBoard();
+      } else {
+        canvas.style.display = 'block';
+        tttBoardEl.style.display = 'none';
+        drawPenArena();
+      }
+
       updateHeader();
-      drawBoard();
       if (!waitingForSecondPlayer) {
         resetTurnClock();
+        if (selectedGame === 'pen' && mode === 'ai' && turn === 2) {
+          aiTimer = setTimeout(penAiMove, 700);
+        }
       } else {
         clearInterval(countdownInterval);
         updateClockUI();
@@ -1051,6 +1443,7 @@
       document.getElementById('congratsModal').classList.remove('show');
       document.getElementById('gameView').style.display = 'none';
       document.getElementById('menuView').style.display = 'block';
+      updateGridPanelVisibility();
     }
 
     function startAi() {
@@ -1059,7 +1452,7 @@
       myRole = 1;
       roomId = null;
       const p1 = getName('আপনি');
-      const p2 = aiLevel === 'hard' ? 'কম্পিউটার(কঠিন)' : aiLevel === 'medium' ? 'কম্পিউটার (মাঝারি)' : 'কম্পিউটার (সহজ)';
+      const p2 = aiLevel === 'hard' ? 'কম্পিউটার (অনেক কঠিন)' : aiLevel === 'medium' ? 'কম্পিউটার (মাঝারি)' : 'কম্পিউটার (সহজ)';
       resetState(rows, cols, [
         { id: 1, name: p1 },
         { id: 2, name: p2 }
@@ -1085,7 +1478,7 @@
     async function createRoom() {
       showErr('');
       if (!window.fb) {
-        showErr('অনলাইন ডাটাবেজ সংযোগ নেই। লোকাল প্লেয়ার বা কম্পিউটার মোডে খেলতে পারেন।');
+        showErr('অনলাইন ডাটাবেজ সংযোগ নেই। লোকাল প্লেয়ার বা কম্পিউটার মোডে খেলতে পারেন।');
         return;
       }
       const code = String(Math.floor(10000 + Math.random() * 90000));
@@ -1101,7 +1494,10 @@
       try {
         const ref = window.fb.doc(window.fb.db, 'dot_rooms', code);
         await window.fb.setDoc(ref, {
-          rows, cols, hEdges, vEdges, boxes, turn,
+          gameType: selectedGame,
+          rows, cols, tttSize: 3, tttCells,
+          pens,
+          hEdges, vEdges, boxes, turn,
           scores: { 1: 0, 2: 0 },
           p1Name: p1, p2Name: '', status: 'waiting', turnSeconds: customTurnSeconds
         });
@@ -1109,14 +1505,14 @@
         listenRoom(code);
         openGameView();
       } catch (e) {
-        showErr('রুম তৈরি করা যায়নি। আবার চেষ্টা করুন।');
+        showErr('রুম তৈরি করা যায়নি। আবার চেষ্টা করুন।');
       }
     }
 
     async function joinRoom() {
       showErr('');
       if (!window.fb) {
-        showErr('অনলাইন ডাটাবেজ সংযোগ নেই। লোকাল প্লেয়ার বা কম্পিউটার মোডে খেলতে পারেন।');
+        showErr('অনলাইন ডাটাবেজ সংযোগ নেই। লোকাল প্লেয়ার বা কম্পিউটার মোডে খেলতে পারেন।');
         return;
       }
       const code = document.getElementById('codeInput').value.trim();
@@ -1128,10 +1524,13 @@
         const ref = window.fb.doc(window.fb.db, 'dot_rooms', code);
         const snap = await window.fb.getDoc(ref);
         if (!snap.exists()) {
-          showErr('এই রুম কোডটি পাওয়া যায়নি।');
+          showErr('এই রুম কোডটি পাওয়া যায়নি।');
           return;
         }
         const d = snap.data();
+        if (d.gameType === 'ttt' || d.gameType === 'dots' || d.gameType === 'pen') {
+          selectGameType(d.gameType);
+        }
         const joinName = getName('প্লেয়ার ২');
         await window.fb.updateDoc(ref, { p2Name: joinName, status: 'playing' });
         mode = 'online';
@@ -1142,11 +1541,12 @@
           { id: 1, name: d.p1Name || 'প্লেয়ার ১' },
           { id: 2, name: joinName }
         ], false);
+        if (Array.isArray(d.pens) && d.pens.length) pens = d.pens;
         document.getElementById('roomCodeText').textContent = code;
         listenRoom(code);
         openGameView();
       } catch (e) {
-        showErr('রুমে যুক্ত হওয়া যায়নি।');
+        showErr('রুমে যুক্ত হওয়া যায়নি।');
       }
     }
 
@@ -1159,8 +1559,17 @@
         const prevTurn = turn;
         const wasWaiting = waitingForSecondPlayer;
 
+        if (d.gameType === 'ttt' || d.gameType === 'dots' || d.gameType === 'pen') {
+          selectedGame = d.gameType;
+        }
         rows = d.rows || 4;
         cols = d.cols || 4;
+        if (Array.isArray(d.tttCells) && d.tttCells.length === 9) {
+          tttCells = d.tttCells;
+        }
+        if (Array.isArray(d.pens) && d.pens.length) {
+          pens = d.pens;
+        }
         hEdges = d.hEdges || {};
         vEdges = d.vEdges || {};
         boxes = d.boxes || {};
@@ -1175,20 +1584,35 @@
         waitingForSecondPlayer = d.status === 'waiting' || !d.p2Name;
 
         document.getElementById('roomStatusText').textContent = waitingForSecondPlayer
-          ? '২য় প্লেয়ারের অপেক্ষায়...'
-          : '২য় প্লেয়ার যুক্ত হয়েছে';
+          ? '২য় প্লেয়ারের অপেক্ষায়...'
+          : '২য় প্লেয়ার যুক্ত হয়েছে';
 
+        if (selectedGame === 'dots') {
+          canvas.style.display = 'block';
+          tttBoardEl.style.display = 'none';
+          drawBoard();
+        } else if (selectedGame === 'ttt') {
+          canvas.style.display = 'none';
+          tttBoardEl.style.display = 'grid';
+          const res = checkTttWinner(tttCells);
+          tttWinIndices = res && res.winnerId !== 'draw' ? res.indices : [];
+          renderTttBoard();
+        } else {
+          canvas.style.display = 'block';
+          tttBoardEl.style.display = 'none';
+          drawPenArena();
+        }
         updateHeader();
-        drawBoard();
 
         if (gameEnded) {
           clearInterval(countdownInterval);
-          showCongratulationModal();
+          const res = selectedGame === 'ttt' ? checkTttWinner(tttCells) : null;
+          showCongratulationModal(res && res.winnerId === 'draw');
         } else if (waitingForSecondPlayer) {
           clearInterval(countdownInterval);
           updateClockUI();
         } else if (wasWaiting && !waitingForSecondPlayer) {
-          showToast('২য় প্লেয়ার যুক্ত হয়েছে! টাইমার শুরু হলো।');
+          showToast('২য় প্লেয়ার যুক্ত হয়েছে! টাইমার শুরু হলো।');
           resetTurnClock();
         } else if (prevTurn !== turn && !isPaused) {
           resetTurnClock();
@@ -1197,27 +1621,37 @@
     }
 
     function restartMatch() {
-      const currentNames = players.map(p => ({ id: p.id, name: p.name }));
+      const currentNames = players.map(p => ({ id: p.id, name: p.name, score: p.score || 0 }));
       const stillWaiting = mode === 'online' && waitingForSecondPlayer;
       resetState(rows, cols, currentNames, stillWaiting);
       if (mode === 'online' && roomId && window.fb) {
         const ref = window.fb.doc(window.fb.db, 'dot_rooms', roomId);
+        const scObj = {};
+        players.forEach(p => { scObj[p.id] = p.score; });
         window.fb.updateDoc(ref, {
-          hEdges, vEdges, boxes, turn,
-          scores: { 1: 0, 2: 0 },
+          hEdges, vEdges, boxes, tttCells, pens, turn,
+          scores: scObj,
           status: stillWaiting ? 'waiting' : 'playing'
         }).catch(() => {});
       }
+      if (selectedGame === 'dots') drawBoard();
+      else if (selectedGame === 'ttt') renderTttBoard();
+      else drawPenArena();
       updateHeader();
-      drawBoard();
-      if (!stillWaiting) resetTurnClock();
-      else updateClockUI();
+      if (!stillWaiting) {
+        resetTurnClock();
+        if (selectedGame === 'pen' && mode === 'ai' && turn === 2) {
+          aiTimer = setTimeout(penAiMove, 700);
+        }
+      } else {
+        updateClockUI();
+      }
     }
 
     function copyCode() {
       if (!roomId) return;
       navigator.clipboard?.writeText(roomId);
-      showToast('রুম কোড কপি হয়েছে!');
+      showToast('রুম কোড কপি হয়েছে!');
     }
 
     function getPlayerById(id) {
@@ -1228,6 +1662,650 @@
       return PLAYER_PALETTE[(id - 1) % PLAYER_PALETTE.length];
     }
 
+    /* ---------------- 3D WOODEN BENCH PEN FIGHT LOGIC ---------------- */
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (PEN_W / rect.width),
+        y: (clientY - rect.top) * (PEN_H / rect.height)
+      };
+    }
+
+    function launchPen(penObj, vx, vy) {
+      if (!penObj || !penObj.alive || penMoving || gameEnded || isPaused || waitingForSecondPlayer) return;
+      const spec = PEN_SPECS[penObj.style] || PEN_SPECS.ballpoint;
+      penObj.vx = vx * spec.speedMult;
+      penObj.vy = vy * spec.speedMult;
+      penObj.angle = Math.atan2(penObj.vy, penObj.vx);
+      penMoving = true;
+      penDrag = null;
+      beep(620, 0.08);
+      lastPenFrameTime = performance.now();
+      if (penRafId) cancelAnimationFrame(penRafId);
+      penRafId = requestAnimationFrame(stepPenPhysics);
+    }
+
+    function launchRandomPenForTurn(playerId) {
+      const pPen = pens.find(item => item.id === playerId && item.alive);
+      if (!pPen) return;
+      const aliveTargets = pens.filter(item => item.id !== playerId && item.alive);
+      const target = aliveTargets[Math.floor(Math.random() * aliveTargets.length)];
+      let angle = Math.random() * Math.PI * 2;
+      if (target) {
+        angle = Math.atan2(target.y - pPen.y, target.x - pPen.x) + (Math.random() - 0.5) * 0.35;
+      }
+      const speed = 520 + Math.random() * 240;
+      launchPen(pPen, Math.cos(angle) * speed, Math.sin(angle) * speed);
+    }
+
+    function penAiMove() {
+      if (selectedGame !== 'pen' || mode !== 'ai' || gameEnded || isPaused || waitingForSecondPlayer || penMoving) return;
+      const aiPen = pens.find(p => p.id === 2 && p.alive);
+      const userPen = pens.find(p => p.id === 1 && p.alive);
+      if (!aiPen || !userPen) return;
+
+      const dx = userPen.x - aiPen.x;
+      const dy = userPen.y - aiPen.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      let aimAngle = Math.atan2(dy, dx);
+      let power = 640;
+
+      if (aiLevel === 'easy') {
+        aimAngle += (Math.random() - 0.5) * 0.65;
+        power = 380 + Math.random() * 220;
+      } else if (aiLevel === 'medium') {
+        aimAngle += (Math.random() - 0.5) * 0.22;
+        power = Math.min(820, Math.max(480, dist * 2.1));
+      } else {
+        const edgePushX = userPen.x - (BENCH.x + BENCH.w * 0.5);
+        const edgePushY = userPen.y - (BENCH.y + BENCH.h * 0.5);
+        const leadX = userPen.x + edgePushX * 0.16;
+        const leadY = userPen.y + edgePushY * 0.16;
+        aimAngle = Math.atan2(leadY - aiPen.y, leadX - aiPen.x);
+        power = Math.min(880, Math.max(590, Math.hypot(leadX - aiPen.x, leadY - aiPen.y) * 2.4));
+      }
+
+      launchPen(aiPen, Math.cos(aimAngle) * power, Math.sin(aimAngle) * power);
+    }
+
+    function stepPenPhysics(now) {
+      if (selectedGame !== 'pen') return;
+      if (isPaused) {
+        penRafId = requestAnimationFrame(stepPenPhysics);
+        return;
+      }
+
+      const dt = Math.min(0.032, Math.max(0.004, (now - lastPenFrameTime) / 1000));
+      lastPenFrameTime = now;
+
+      let anyMoving = false;
+
+      for (const p of pens) {
+        if (!p.alive) continue;
+        const spec = PEN_SPECS[p.style] || PEN_SPECS.ballpoint;
+        const friction = Math.pow(spec.friction, dt);
+
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= friction;
+        p.vy *= friction;
+
+        const speed = Math.hypot(p.vx, p.vy);
+        if (speed > 18) {
+          p.angle = Math.atan2(p.vy, p.vx);
+          p.zLift = Math.min(9, speed * 0.011);
+          anyMoving = true;
+        } else {
+          p.vx = 0;
+          p.vy = 0;
+          p.zLift = Math.max(0, (p.zLift || 0) - 1.5);
+        }
+
+        const padOut = 10;
+        if (
+          p.x < BENCH.x - padOut ||
+          p.x > BENCH.x + BENCH.w + padOut ||
+          p.y < BENCH.y - padOut ||
+          p.y > BENCH.y + BENCH.h + padOut
+        ) {
+          p.alive = false;
+          p.hp = 0;
+          p.vx = 0;
+          p.vy = 0;
+          beep(220, 0.18);
+          showToast(`${p.name}-এর 3D কলম বেঞ্চের বাইরে পড়ে গেছে!`);
+        }
+      }
+
+      for (let i = 0; i < pens.length; i++) {
+        for (let j = i + 1; j < pens.length; j++) {
+          const a = pens[i];
+          const b = pens[j];
+          if (!a.alive || !b.alive) continue;
+          const specA = PEN_SPECS[a.style] || PEN_SPECS.ballpoint;
+          const specB = PEN_SPECS[b.style] || PEN_SPECS.ballpoint;
+
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = a.radius + b.radius;
+
+          if (dist > 0 && dist < minDist) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = (minDist - dist) * 0.5;
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+
+            const rvx = b.vx - a.vx;
+            const rvy = b.vy - a.vy;
+            const velAlongNormal = rvx * nx + rvy * ny;
+            if (velAlongNormal < 0) {
+              const restitution = 0.9;
+              const impulse = -(1 + restitution) * velAlongNormal * 0.5;
+              a.vx -= impulse * nx;
+              a.vy -= impulse * ny;
+              b.vx += impulse * nx;
+              b.vy += impulse * ny;
+
+              const impactSpeed = Math.abs(velAlongNormal);
+              const speedA = Math.hypot(a.vx, a.vy);
+              const speedB = Math.hypot(b.vx, b.vy);
+              if (speedA > speedB) {
+                const dmg = Math.min(50, Math.max(8, Math.round(impactSpeed * 0.055 * specA.dmgMult)));
+                b.hp = Math.max(0, b.hp - dmg);
+                if (b.hp === 0) b.alive = false;
+              } else {
+                const dmg = Math.min(50, Math.max(8, Math.round(impactSpeed * 0.055 * specB.dmgMult)));
+                a.hp = Math.max(0, a.hp - dmg);
+                if (a.hp === 0) a.alive = false;
+              }
+              beep(440 + Math.min(350, impactSpeed * 0.3), 0.08);
+            }
+          }
+        }
+      }
+
+      drawPenArena();
+
+      if (anyMoving) {
+        penRafId = requestAnimationFrame(stepPenPhysics);
+      } else {
+        penMoving = false;
+        penRafId = null;
+        finishPenTurn();
+      }
+    }
+
+    async function finishPenTurn() {
+      const alivePens = pens.filter(p => p.alive);
+      if (alivePens.length <= 1) {
+        gameEnded = true;
+        clearInterval(countdownInterval);
+        updateClockUI();
+        const winnerPen = alivePens[0] || null;
+        penWinnerId = winnerPen ? winnerPen.id : null;
+        if (winnerPen) {
+          const wObj = getPlayerById(winnerPen.id);
+          if (wObj) wObj.score = (wObj.score || 0) + 1;
+        }
+        beep(840, 0.15);
+        updateHeader();
+        drawPenArena();
+        showCongratulationModal(!winnerPen);
+      } else {
+        const aliveIds = alivePens.map(p => p.id);
+        let idx = aliveIds.indexOf(turn);
+        idx = (idx + 1) % aliveIds.length;
+        turn = aliveIds[idx];
+        resetTurnClock();
+        updateHeader();
+        drawPenArena();
+
+        if (mode === 'ai' && !gameEnded && !isPaused && turn === 2) {
+          aiTimer = setTimeout(penAiMove, 650);
+        }
+      }
+
+      if (mode === 'online' && roomId && window.fb) {
+        try {
+          const ref = window.fb.doc(window.fb.db, 'dot_rooms', roomId);
+          const scObj = {};
+          players.forEach(p => { scObj[p.id] = p.score; });
+          await window.fb.updateDoc(ref, {
+            pens, turn, scores: scObj,
+            status: gameEnded ? 'finished' : 'playing'
+          });
+        } catch (e) {}
+      }
+    }
+
+    function draw3DWoodenBench() {
+      const floorY = BENCH.y + BENCH.h + BENCH.plankDepth + BENCH.legHeight;
+
+      // Ground shadow under 3D bench
+      ctx.fillStyle = isDay ? 'rgba(15, 23, 42, 0.16)' : 'rgba(0, 0, 0, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(BENCH.x + BENCH.w * 0.5, floorY + 6, BENCH.w * 0.52, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3D Bench Legs (Left & Right thick wooden legs)
+      const legGrad = ctx.createLinearGradient(0, BENCH.y + BENCH.h, 0, floorY);
+      legGrad.addColorStop(0, isDay ? '#78350f' : '#451a03');
+      legGrad.addColorStop(1, isDay ? '#451a03' : '#270e02');
+
+      ctx.fillStyle = legGrad;
+      ctx.beginPath();
+      ctx.roundRect(BENCH.x + 18, BENCH.y + BENCH.h + 10, 26, BENCH.legHeight, 5);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.roundRect(BENCH.x + BENCH.w - 44, BENCH.y + BENCH.h + 10, 26, BENCH.legHeight, 5);
+      ctx.fill();
+
+      // Cross stretcher bar between 3D legs
+      ctx.fillStyle = isDay ? '#92400e' : '#5c2406';
+      ctx.fillRect(BENCH.x + 42, BENCH.y + BENCH.h + 26, BENCH.w - 84, 9);
+
+      // 3D Bench Front Apron / Plank Thickness
+      const apronGrad = ctx.createLinearGradient(0, BENCH.y + BENCH.h, 0, BENCH.y + BENCH.h + BENCH.plankDepth);
+      apronGrad.addColorStop(0, isDay ? '#b45309' : '#78350f');
+      apronGrad.addColorStop(1, isDay ? '#78350f' : '#451a03');
+      ctx.fillStyle = apronGrad;
+      ctx.beginPath();
+      ctx.roundRect(BENCH.x, BENCH.y + BENCH.h, BENCH.w, BENCH.plankDepth, [0, 0, 8, 8]);
+      ctx.fill();
+
+      // 3D Bench Top Surface (4 horizontal wooden bench slats with 3D perspective bevel)
+      const plankCount = 4;
+      const gap = 4;
+      const plankH = (BENCH.h - gap * (plankCount - 1)) / plankCount;
+
+      for (let i = 0; i < plankCount; i++) {
+        const py = BENCH.y + i * (plankH + gap);
+        const topGrad = ctx.createLinearGradient(BENCH.x, py, BENCH.x + BENCH.w, py + plankH);
+        if (isDay) {
+          topGrad.addColorStop(0, '#d97706');
+          topGrad.addColorStop(0.5, '#f59e0b');
+          topGrad.addColorStop(1, '#b45309');
+        } else {
+          topGrad.addColorStop(0, '#78350f');
+          topGrad.addColorStop(0.5, '#92400e');
+          topGrad.addColorStop(1, '#5c2406');
+        }
+        ctx.fillStyle = topGrad;
+        ctx.beginPath();
+        ctx.roundRect(BENCH.x, py, BENCH.w, plankH, 4);
+        ctx.fill();
+
+        // Subtle wood grain line
+        ctx.strokeStyle = isDay ? 'rgba(120, 53, 15, 0.22)' : 'rgba(254, 243, 199, 0.08)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(BENCH.x + 14, py + plankH * 0.5);
+        ctx.lineTo(BENCH.x + BENCH.w - 14, py + plankH * 0.5);
+        ctx.stroke();
+      }
+
+      // 3D Bench Top Rim Highlight
+      ctx.strokeStyle = isDay ? '#fbbf24' : '#d97706';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(BENCH.x, BENCH.y, BENCH.w, BENCH.h);
+    }
+
+    function drawSingle3DPen(p, isCurrent) {
+      const pal = getPlayerPalette(p.id);
+      const spec = PEN_SPECS[p.style] || PEN_SPECS.ballpoint;
+      const lift = p.zLift || 0;
+
+      // 3D ground shadow shifts further when pen lifts/moves fast
+      ctx.save();
+      ctx.translate(p.x + 6 + lift * 0.5, p.y + 10 + lift * 0.7);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+      ctx.beginPath();
+      ctx.roundRect(-spec.len / 2, -spec.thick / 2, spec.len, spec.thick, spec.thick / 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(p.x, p.y - 3 - lift);
+
+      if (isCurrent && !penMoving) {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.radius + 9, 0, Math.PI * 2);
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      }
+
+      ctx.rotate(p.angle);
+
+      // 3D cylindrical gradient along pen thickness
+      const grad = ctx.createLinearGradient(0, -spec.thick / 2, 0, spec.thick / 2);
+      grad.addColorStop(0, pal.light);
+      grad.addColorStop(0.35, pal.stroke);
+      grad.addColorStop(1, pal.dark);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(-spec.len / 2, -spec.thick / 2, spec.len, spec.thick, spec.thick / 2);
+      ctx.fill();
+
+      // Style details: Fountain nib, Gel grip, Marker band, Ballpoint tip
+      if (p.style === 'fountain') {
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(spec.len / 2 - 2, -spec.thick / 2 + 2);
+        ctx.lineTo(spec.len / 2 + 13, 0);
+        ctx.lineTo(spec.len / 2 - 2, spec.thick / 2 - 2);
+        ctx.closePath();
+        ctx.fill();
+      } else if (p.style === 'marker') {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(-spec.len / 2 + 8, -spec.thick / 2, 6, spec.thick);
+        ctx.fillStyle = pal.stroke;
+        ctx.fillRect(spec.len / 2 - 2, -spec.thick / 2 + 3, 9, spec.thick - 6);
+      } else {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(spec.len / 2, -spec.thick / 2 + 3);
+        ctx.lineTo(spec.len / 2 + 9, 0);
+        ctx.lineTo(spec.len / 2, spec.thick / 2 - 3);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(-spec.len / 2 + 5, -spec.thick / 2 - 2.5, 14, 2.5);
+      }
+
+      ctx.restore();
+
+      // 3D Floating Label above pen
+      ctx.font = "800 11px 'Hind Siliguri', Arial, sans-serif";
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isDay ? '#0f172a' : '#f8fafc';
+      ctx.fillText(`${p.name} • ${spec.name} (${p.hp}%)`, p.x, p.y - 26 - lift);
+    }
+
+    function drawPenArena() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = PEN_W * dpr;
+      canvas.height = PEN_H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, PEN_W, PEN_H);
+
+      draw3DWoodenBench();
+
+      // Drag 3D aim vector & power %
+      if (penDrag && penDrag.active) {
+        const dx = penDrag.startX - penDrag.currX;
+        const dy = penDrag.startY - penDrag.currY;
+        const pull = Math.min(130, Math.hypot(dx, dy));
+        const powerPct = Math.round((pull / 130) * 100);
+        const ang = Math.atan2(dy, dx);
+        const tipX = penDrag.pen.x + Math.cos(ang) * (pull * 1.15);
+        const tipY = penDrag.pen.y + Math.sin(ang) * (pull * 1.15);
+
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(penDrag.pen.x, penDrag.pen.y);
+        ctx.lineTo(tipX, tipY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#22d3ee';
+        ctx.fill();
+
+        ctx.font = "800 12px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Power ${powerPct}%`, tipX, tipY - 12);
+        ctx.restore();
+      }
+
+      for (const p of pens) {
+        if (!p.alive) continue;
+        const isCurrent = !gameEnded && !waitingForSecondPlayer && turn === p.id;
+        drawSingle3DPen(p, isCurrent);
+      }
+    }
+
+    function handlePenPointerDown(e) {
+      if (selectedGame !== 'pen' || gameEnded || isPaused || waitingForSecondPlayer || penMoving) return;
+      if (mode === 'ai' && turn !== 1) return;
+      if (mode === 'online' && turn !== myRole) return;
+
+      const pt = getCanvasCoords(e);
+      const activePen = pens.find(p => p.id === turn && p.alive);
+      if (!activePen) return;
+
+      if (Math.hypot(pt.x - activePen.x, pt.y - activePen.y) <= 36) {
+        penDrag = {
+          active: true,
+          pen: activePen,
+          startX: pt.x,
+          startY: pt.y,
+          currX: pt.x,
+          currY: pt.y
+        };
+      }
+    }
+
+    function handlePenPointerMove(e) {
+      if (!penDrag || !penDrag.active || selectedGame !== 'pen') return;
+      const pt = getCanvasCoords(e);
+      penDrag.currX = pt.x;
+      penDrag.currY = pt.y;
+      drawPenArena();
+    }
+
+    function handlePenPointerUp() {
+      if (!penDrag || !penDrag.active || selectedGame !== 'pen') return;
+      const dx = penDrag.startX - penDrag.currX;
+      const dy = penDrag.startY - penDrag.currY;
+      const pull = Math.min(130, Math.hypot(dx, dy));
+      const pRef = penDrag.pen;
+      penDrag = null;
+
+      if (pull < 12) {
+        drawPenArena();
+        return;
+      }
+      const ang = Math.atan2(dy, dx);
+      const speed = Math.min(880, Math.max(260, pull * 6.4));
+      launchPen(pRef, Math.cos(ang) * speed, Math.sin(ang) * speed);
+    }
+
+    canvas.addEventListener('mousedown', handlePenPointerDown);
+    window.addEventListener('mousemove', handlePenPointerMove);
+    window.addEventListener('mouseup', handlePenPointerUp);
+    canvas.addEventListener('touchstart', handlePenPointerDown, { passive: true });
+    window.addEventListener('touchmove', handlePenPointerMove, { passive: true });
+    window.addEventListener('touchend', handlePenPointerUp);
+
+    /* ---------------- TIC TAC TOE 3x3 UNBEATABLE ALPHA-BETA AI ---------------- */
+    const TTT_WIN_LINES = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+
+    function checkTttWinner(boardArr) {
+      for (const line of TTT_WIN_LINES) {
+        const first = boardArr[line[0]];
+        if (first !== 0 && line.every(idx => boardArr[idx] === first)) {
+          return { winnerId: first, indices: line };
+        }
+      }
+      if (boardArr.every(v => v !== 0)) {
+        return { winnerId: 'draw', indices: [] };
+      }
+      return null;
+    }
+
+    function renderTttBoard() {
+      tttBoardEl.innerHTML = tttCells.map((val, idx) => {
+        const isWin = tttWinIndices.includes(idx);
+        const pal = val > 0 ? getPlayerPalette(val) : null;
+        const symbol = val > 0 ? pal.symbol : '';
+        const colorStyle = val > 0 ? `color:${pal.stroke};` : '';
+        return `
+          <button
+            type="button"
+            class="ttt-cell ${isWin ? 'win-cell' : ''}"
+            style="${colorStyle}"
+            onclick="onTttCellClick(${idx})"
+          >${symbol}</button>
+        `;
+      }).join('');
+    }
+
+    function onTttCellClick(idx) {
+      if (selectedGame !== 'ttt') return;
+      if (gameEnded || isPaused || waitingForSecondPlayer) return;
+      if (mode === 'ai' && turn !== 1) return;
+      if (mode === 'online' && turn !== myRole) return;
+      if (tttCells[idx] !== 0) return;
+      doTttMove(idx, turn);
+    }
+
+    async function doTttMove(idx, playerId) {
+      if (gameEnded || isPaused || waitingForSecondPlayer || tttCells[idx] !== 0) return;
+      tttCells[idx] = playerId;
+      beep(560, 0.07);
+
+      const res = checkTttWinner(tttCells);
+      if (res) {
+        gameEnded = true;
+        clearInterval(countdownInterval);
+        updateClockUI();
+        if (res.winnerId !== 'draw') {
+          tttWinIndices = res.indices;
+          const pObj = getPlayerById(res.winnerId);
+          if (pObj) pObj.score = (pObj.score || 0) + 1;
+          beep(820, 0.14);
+        }
+        renderTttBoard();
+        updateHeader();
+        showCongratulationModal(res.winnerId === 'draw');
+      } else {
+        const pIdx = players.findIndex(p => p.id === playerId);
+        turn = players[(pIdx + 1) % players.length].id;
+        resetTurnClock();
+        renderTttBoard();
+        updateHeader();
+      }
+
+      if (mode === 'online' && roomId && window.fb) {
+        try {
+          const ref = window.fb.doc(window.fb.db, 'dot_rooms', roomId);
+          const scObj = {};
+          players.forEach(p => { scObj[p.id] = p.score; });
+          await window.fb.updateDoc(ref, {
+            tttCells, turn, scores: scObj,
+            status: gameEnded ? 'finished' : 'playing'
+          });
+        } catch (e) {}
+      }
+
+      if (mode === 'ai' && !gameEnded && !isPaused && turn === 2) {
+        aiTimer = setTimeout(tttAiMove, 500);
+      }
+    }
+
+    function alphaBetaTtt(board, depth, alpha, beta, isMax) {
+      const res = checkTttWinner(board);
+      if (res) {
+        if (res.winnerId === 2) return 100 - depth;
+        if (res.winnerId === 1) return depth - 100;
+        return 0;
+      }
+
+      const order = [4, 0, 2, 6, 8, 1, 3, 5, 7];
+
+      if (isMax) {
+        let best = -Infinity;
+        for (const i of order) {
+          if (board[i] === 0) {
+            board[i] = 2;
+            best = Math.max(best, alphaBetaTtt(board, depth + 1, alpha, beta, false));
+            board[i] = 0;
+            alpha = Math.max(alpha, best);
+            if (beta <= alpha) break;
+          }
+        }
+        return best;
+      } else {
+        let best = Infinity;
+        for (const i of order) {
+          if (board[i] === 0) {
+            board[i] = 1;
+            best = Math.min(best, alphaBetaTtt(board, depth + 1, alpha, beta, true));
+            board[i] = 0;
+            beta = Math.min(beta, best);
+            if (beta <= alpha) break;
+          }
+        }
+        return best;
+      }
+    }
+
+    function tttAiMove() {
+      if (selectedGame !== 'ttt' || mode !== 'ai' || gameEnded || isPaused || waitingForSecondPlayer || turn !== 2) return;
+      const empty = tttCells.map((v, i) => (v === 0 ? i : -1)).filter(i => i !== -1);
+      if (!empty.length) return;
+
+      let chosen = empty[Math.floor(Math.random() * empty.length)];
+
+      if (aiLevel === 'medium') {
+        let winFound = null;
+        let blockFound = null;
+        for (const idx of empty) {
+          const c2 = [...tttCells];
+          c2[idx] = 2;
+          if (checkTttWinner(c2)?.winnerId === 2) winFound = idx;
+
+          const c1 = [...tttCells];
+          c1[idx] = 1;
+          if (checkTttWinner(c1)?.winnerId === 1) blockFound = idx;
+        }
+        if (winFound !== null) chosen = winFound;
+        else if (blockFound !== null) chosen = blockFound;
+      } else if (aiLevel === 'hard') {
+        if (empty.length === 9) {
+          chosen = 4;
+        } else if (empty.length === 8 && tttCells[4] === 0) {
+          chosen = 4;
+        } else {
+          let bestScore = -Infinity;
+          const boardCopy = [...tttCells];
+          const order = [4, 0, 2, 6, 8, 1, 3, 5, 7].filter(i => boardCopy[i] === 0);
+          for (const idx of order) {
+            boardCopy[idx] = 2;
+            const score = alphaBetaTtt(boardCopy, 0, -Infinity, Infinity, false);
+            boardCopy[idx] = 0;
+            if (score > bestScore) {
+              bestScore = score;
+              chosen = idx;
+            }
+          }
+        }
+      }
+
+      doTttMove(chosen, 2);
+    }
+
+    /* ---------------- DOTS & BOXES MASTER CHAIN & DOUBLE-CROSS AI ---------------- */
     function boxSides(br, bc, hMap = hEdges, vMap = vEdges) {
       if (br < 0 || br >= rows || bc < 0 || bc >= cols) return 0;
       let n = 0;
@@ -1272,11 +2350,35 @@
       animFrameId = requestAnimationFrame(step);
     }
 
-    function showCongratulationModal() {
-      const sorted = [...players].sort((a, b) => b.score - a.score);
+    function showCongratulationModal(isDraw = false) {
       const titleEl = document.getElementById('winnerAnnouncement');
       const summaryEl = document.getElementById('modalScoreSummary');
+      const unitLabel = selectedGame === 'dots' ? 'বক্স' : 'জয়';
 
+      if ((selectedGame === 'ttt' || selectedGame === 'pen') && isDraw) {
+        titleEl.textContent = 'খেলা ড্র হয়েছে';
+        summaryEl.innerHTML = players.map(p => `${p.name}: <strong>${p.score || 0}</strong> ${unitLabel}`).join(' • ');
+        document.getElementById('congratsModal').classList.add('show');
+        return;
+      }
+
+      if (selectedGame === 'ttt') {
+        const winnerObj = getPlayerById(checkTttWinner(tttCells)?.winnerId || 1);
+        titleEl.textContent = `অভিনন্দন ${winnerObj ? winnerObj.name : 'প্লেয়ার'} জিতেছেন`;
+        summaryEl.innerHTML = players.map(p => `${p.name}: <strong>${p.score || 0}</strong> ${unitLabel}`).join(' • ');
+        document.getElementById('congratsModal').classList.add('show');
+        return;
+      }
+
+      if (selectedGame === 'pen') {
+        const winnerObj = getPlayerById(penWinnerId || 1);
+        titleEl.textContent = `অভিনন্দন ${winnerObj ? winnerObj.name : 'প্লেয়ার'} জিতেছেন`;
+        summaryEl.innerHTML = players.map(p => `${p.name}: <strong>${p.score || 0}</strong> ${unitLabel}`).join(' • ');
+        document.getElementById('congratsModal').classList.add('show');
+        return;
+      }
+
+      const sorted = [...players].sort((a, b) => b.score - a.score);
       if (!sorted.length) return;
       const topScore = sorted[0].score;
       const tied = sorted.filter(p => p.score === topScore);
@@ -1309,9 +2411,8 @@
         gameEnded = true;
         clearInterval(countdownInterval);
         updateClockUI();
-        showCongratulationModal();
+        showCongratulationModal(false);
       } else if (got > 0) {
-        // Bonus line only when completing a box; otherwise 1 line per turn
         resetTurnClock();
       } else {
         const idx = players.findIndex(p => p.id === playerId);
@@ -1336,7 +2437,7 @@
       drawBoard();
 
       if (mode === 'ai' && !gameEnded && !isPaused && turn === 2) {
-        aiTimer = setTimeout(aiMove, 1000);
+        aiTimer = setTimeout(aiMove, 750);
       }
     }
 
@@ -1382,51 +2483,103 @@
       return total;
     }
 
-    function opponentImmediateCaptureCount(hMap, vMap) {
-      const oppMoves = getAllAvailableMoves(hMap, vMap);
-      let maxOppGain = 0;
-      for (const om of oppMoves) {
-        const res = applyMoveToMaps(om, 1, hMap, vMap);
-        if (res.completed > maxOppGain) {
-          maxOppGain = res.completed;
+    function simulateGreedyChainSweep(hMap, vMap) {
+      const simH = { ...hMap };
+      const simV = { ...vMap };
+      let swept = 0;
+      let found = true;
+      while (found) {
+        found = false;
+        const avail = getAllAvailableMoves(simH, simV);
+        for (const m of avail) {
+          const res = applyMoveToMaps(m, 1, simH, simV);
+          if (res.completed > 0) {
+            if (m.type === 'h') simH[`${m.r},${m.c}`] = 1;
+            else simV[`${m.r},${m.c}`] = 1;
+            swept += res.completed;
+            found = true;
+            break;
+          }
         }
       }
-      return maxOppGain;
+      return swept;
     }
 
-    function evaluateUltraHardMove(m) {
-      const { completed, th, tv } = applyMoveToMaps(m, 2, hEdges, vEdges);
+    function hasAnySafeMove(hMap, vMap) {
+      const avail = getAllAvailableMoves(hMap, vMap);
+      for (const m of avail) {
+        const res = applyMoveToMaps(m, 2, hMap, vMap);
+        if (res.completed === 0 && simulateGreedyChainSweep(res.th, res.tv) === 0) {
+          return true;
+        }
+      }
+      return false;
+    }
 
-      if (completed > 0) {
-        const oppRiskAfterCapture = opponentImmediateCaptureCount(th, tv);
-        return 2500 + completed * 220 - oppRiskAfterCapture * 140 - countBoxesWithSides(3, th, tv) * 25;
+    function getMasterHardDotsMove(moves) {
+      const captureMoves = [];
+      const nonCaptureMoves = [];
+
+      for (const m of moves) {
+        const res = applyMoveToMaps(m, 2, hEdges, vEdges);
+        if (res.completed > 0) captureMoves.push({ m, ...res });
+        else nonCaptureMoves.push({ m, ...res });
       }
 
-      const oppGain = opponentImmediateCaptureCount(th, tv);
-      const threesNow = countBoxesWithSides(3, th, tv);
-      const prevThrees = countBoxesWithSides(3, hEdges, vEdges);
-      const twosCreated = countBoxesWithSides(2, th, tv) - countBoxesWithSides(2, hEdges, vEdges);
+      if (captureMoves.length > 0) {
+        const totalCurrentChain = simulateGreedyChainSweep(hEdges, vEdges);
+        const remainingBoxes = rows * cols - Object.keys(boxes).length;
 
-      let score = 0;
-      if (oppGain > 0) {
-        score -= oppGain * 650;
-      } else {
-        score += 450;
+        if (totalCurrentChain === 2 && remainingBoxes > 2 && !hasAnySafeMove(hEdges, vEdges)) {
+          for (const nc of nonCaptureMoves) {
+            const oppSweep = simulateGreedyChainSweep(nc.th, nc.tv);
+            if (oppSweep === 2) {
+              return nc.m;
+            }
+          }
+        }
+
+        captureMoves.sort((a, b) => {
+          const aPost = simulateGreedyChainSweep(a.th, a.tv);
+          const bPost = simulateGreedyChainSweep(b.th, b.tv);
+          return (b.completed * 100 + bPost * 10) - (a.completed * 100 + aPost * 10);
+        });
+        return captureMoves[0].m;
       }
 
-      if (threesNow > prevThrees) {
-        score -= (threesNow - prevThrees) * 400;
+      const safeMoves = nonCaptureMoves.filter(nc => simulateGreedyChainSweep(nc.th, nc.tv) === 0);
+
+      if (safeMoves.length > 0) {
+        safeMoves.sort((a, b) => {
+          const aTwos = countBoxesWithSides(2, a.th, a.tv);
+          const bTwos = countBoxesWithSides(2, b.th, b.tv);
+          if (aTwos !== bTwos) return aTwos - bTwos;
+          const aDist = Math.hypot(a.m.r - rows / 2, a.m.c - cols / 2);
+          const bDist = Math.hypot(b.m.r - rows / 2, b.m.c - cols / 2);
+          return aDist - bDist;
+        });
+        return safeMoves[0].m;
       }
 
-      score -= twosCreated * 28;
+      nonCaptureMoves.sort((a, b) => {
+        const oppGainA = simulateGreedyChainSweep(a.th, a.tv);
+        const oppGainB = simulateGreedyChainSweep(b.th, b.tv);
+        if (oppGainA !== oppGainB) return oppGainA - oppGainB;
+        return countBoxesWithSides(3, a.th, a.tv) - countBoxesWithSides(3, b.th, b.tv);
+      });
 
-      const centerDist = Math.hypot(m.r - rows / 2, m.c - cols / 2);
-      score -= centerDist * 2.5;
-
-      return score;
+      return nonCaptureMoves[0].m;
     }
 
     function aiMove() {
+      if (selectedGame === 'ttt') {
+        tttAiMove();
+        return;
+      }
+      if (selectedGame === 'pen') {
+        penAiMove();
+        return;
+      }
       if (mode !== 'ai' || gameEnded || isPaused || waitingForSecondPlayer || turn !== 2) return;
       const moves = getAllAvailableMoves();
       if (!moves.length) return;
@@ -1457,14 +2610,7 @@
           chosen = pool[Math.floor(Math.random() * pool.length)];
         }
       } else {
-        let bestScore = -Infinity;
-        for (const m of moves) {
-          const s = evaluateUltraHardMove(m);
-          if (s > bestScore) {
-            bestScore = s;
-            chosen = m;
-          }
-        }
+        chosen = getMasterHardDotsMove(moves);
       }
 
       if (chosen) doMove(chosen.type, chosen.r, chosen.c, 2);
@@ -1477,7 +2623,6 @@
       const cell = Math.min(64, Math.floor(390 / maxDim));
       const logicalW = pad * 2 + cols * cell;
       const logicalH = pad * 2 + rows * cell;
-      metrics = { pad, cell };
 
       canvas.width = logicalW * dpr;
       canvas.height = logicalH * dpr;
@@ -1563,6 +2708,7 @@
     }
 
     canvas.addEventListener('click', (e) => {
+      if (selectedGame !== 'dots') return;
       if (gameEnded || isPaused || waitingForSecondPlayer) return;
       if (mode === 'ai' && turn !== 1) return;
       if (mode === 'online' && turn !== myRole) return;
@@ -1601,26 +2747,32 @@
 
     function updateHeader() {
       const grid = document.getElementById('scoresGrid');
+      const unitLabel = selectedGame === 'dots' ? 'বক্স' : 'জয়';
       grid.innerHTML = players.map(p => {
         const pal = getPlayerPalette(p.id);
         const active = !gameEnded && !waitingForSecondPlayer && turn === p.id;
         return `
           <div class="card p-card" style="border-color:${active ? pal.stroke : 'transparent'};">
-            <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
-            <div class="p-score" style="color:${pal.stroke};">${p.score || 0}</div>
+            <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name} (${pal.symbol})</div>
+            <div class="p-score" style="color:${pal.stroke};">${p.score || 0} <span style="font-size:11px;font-weight:700;color:var(--text-muted);">${unitLabel}</span></div>
           </div>
         `;
       }).join('');
 
-      document.getElementById('dimInfo').textContent = `${rows} × ${cols} বক্স`;
+      document.getElementById('dimInfo').textContent = selectedGame === 'dots'
+        ? `${rows} × ${cols} বক্স`
+        : selectedGame === 'ttt'
+          ? '৩ × ৩ গ্রিড'
+          : `3D বেঞ্চ • ${PEN_SPECS[selectedPenStyle].name}`;
 
       const badge = document.getElementById('turnBadge');
       const activePlayer = getPlayerById(turn);
       if (gameEnded) badge.textContent = 'খেলা শেষ';
-      else if (waitingForSecondPlayer) badge.textContent = '২য় প্লেয়ারের অপেক্ষায়...';
+      else if (waitingForSecondPlayer) badge.textContent = '২য় প্লেয়ারের অপেক্ষায়...';
       else if (isPaused) badge.textContent = 'খেলা Pause করা আছে';
-      else if (mode === 'local') badge.textContent = `${activePlayer ? activePlayer.name : 'প্লেয়ার'}-এর চাল`;
-      else if ((mode === 'ai' && turn === 1) || (mode === 'online' && turn === myRole)) badge.textContent = 'আপনার চাল';
+      else if (penMoving) badge.textContent = '3D কলম চলছে...';
+      else if (mode === 'local') badge.textContent = `${activePlayer ? activePlayer.name : 'প্লেয়ার'}-এর চাল (${getPlayerPalette(turn).symbol})`;
+      else if ((mode === 'ai' && turn === 1) || (mode === 'online' && turn === myRole)) badge.textContent = `আপনার চাল (${getPlayerPalette(turn).symbol})`;
       else badge.textContent = mode === 'ai' ? 'কম্পিউটার চাল দিচ্ছে...' : 'প্রতিপক্ষের চাল';
     }
   </script>
