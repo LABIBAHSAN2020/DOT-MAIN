@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ডট গেম, টিক ট্যাক টো ও 3D বেঞ্চ পেন ফাইট</title>
+  <title>GAME HAVEN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -722,8 +722,8 @@
   <div class="wrap">
     <div class="top-bar">
       <div>
-        <h1 id="mainTitle" class="title">ডট গেম, টিক ট্যাক টো ও 3D বেঞ্চ পেন ফাইট</h1>
-        <div id="mainSub" class="sub">১টি গেইম বেছে নিন: <span class="purple">Dots &amp; Boxes</span>, <span class="yellow">Tic Tac Toe</span> বা <span class="cyan">3D Bench Pen Fight</span></div>
+        <h1 id="mainTitle" class="title">GAME HAVEN</h1>
+        <div id="mainSub" class="sub">CHOSE A GAME: <span class="purple">Dots &amp; Boxes</span>, <span class="yellow">Tic Tac Toe</span> বা <span class="cyan">Pen Fight</span></div>
       </div>
       <div style="display:flex;gap:8px;">
         <button id="themeBtn" type="button" class="btn" onclick="toggleTheme()">☀️ Day</button>
@@ -735,35 +735,35 @@
     <div id="menuView" class="card">
       <div class="game-hub-grid">
         <button id="hubDots" type="button" class="game-choice-card active dots" onclick="selectGameType('dots')">
-          <span class="game-choice-badge">১ম গেইম</span>
+          <span class="game-choice-badge">1ST GAME</span>
           <div class="game-choice-title">Dots &amp; Boxes</div>
-          <div class="game-choice-desc">লাইন টেনে বক্স দখল করুন, বোনাস চাল নিন</div>
+          <div class="game-choice-desc">ENJOY</div>
         </button>
         <button id="hubTtt" type="button" class="game-choice-card ttt" onclick="selectGameType('ttt')">
-          <span class="game-choice-badge">২য় গেইম (৩×৩)</span>
+          <span class="game-choice-badge">২য় গেইম (৩×৩)ND GAME</span>
           <div class="game-choice-title">Tic Tac Toe</div>
-          <div class="game-choice-desc">X / O মিলিয়ে লাইন গড়ুন, হার্ড AIসহ</div>
+          <div class="game-choice-desc"></div>
         </button>
         <button id="hubPen" type="button" class="game-choice-card pen" onclick="selectGameType('pen')">
-          <span class="game-choice-badge">3D বেঞ্চ</span>
-          <div class="game-choice-title">3D Pen Fight</div>
-          <div class="game-choice-desc">3D কাঠের বেঞ্চে 3D কলম ফাইট ও কলম চেঞ্জ</div>
+          <span class="game-choice-badge">.</span>
+          <div class="game-choice-title">Pen Fight</div>
+          <div class="game-choice-desc">CHALLANCE</div>
         </button>
       </div>
 
-      <label for="nameInput">আপনার নাম</label>
+      <label for="nameInput">PLAYER NAME</label>
       <input id="nameInput" type="text" maxlength="16" placeholder="যেমন: লাবিব" />
 
       <div class="tabs">
-        <button id="tCreate" type="button" class="tab-btn active" onclick="setTab('create')">➕ রুম তৈরি</button>
-        <button id="tJoin" type="button" class="tab-btn" onclick="setTab('join')">🔗 রুম যোগদান</button>
-        <button id="tMulti" type="button" class="tab-btn" onclick="setTab('multi')">👥 লোকাল প্লেয়ার</button>
+        <button id="tCreate" type="button" class="tab-btn active" onclick="setTab('create')">➕ রুমে তৈরি</button>
+        <button id="tJoin" type="button" class="tab-btn" onclick="setTab('join')">🔗 রুমে যোগদান</button>
+        <button id="tMulti" type="button" class="tab-btn" onclick="setTab('multi')">👥  প্লেয়ার</button>
         <button id="tAi" type="button" class="tab-btn" onclick="setTab('ai')">🤖 কম্পিউটার</button>
       </div>
 
       <!-- Pen Style Changer in Menu -->
       <div id="penStylePanel" class="panel-box" style="display:none;">
-        <div style="font-size:12px;font-weight:800;">কলম চেঞ্জ করুন (3D Pen Style)</div>
+        <div style="font-size:12px;font-weight:800;">(3D Pen Style)</div>
         <div class="pen-style-grid">
           <button id="penOptBallpoint" type="button" class="pen-style-btn active" onclick="setPenStyle('ballpoint')">
             🖊️ Ballpoint Pen
@@ -857,9 +857,9 @@
         <div class="ai-row">
           <button id="lvlEasy" type="button" class="ai-lvl" onclick="setAi('easy')">সহজ</button>
           <button id="lvlMedium" type="button" class="ai-lvl" onclick="setAi('medium')">মাঝারি</button>
-          <button id="lvlHard" type="button" class="ai-lvl active" onclick="setAi('hard')">অনেক কঠিন</button>
+          <button id="lvlHard" type="button" class="ai-lvl active" onclick="setAi('hard')">কঠিন</button>
         </div>
-        <button type="button" class="primary-btn ai-btn" onclick="startAi()">কম্পিউটারের সাথে খেলা শুরু করুন</button>
+        <button type="button" class="primary-btn ai-btn" onclick="startAi()">খেলা শুরু করুন</button>
       </div>
 
       <div id="errBox" class="err-msg"></div>
@@ -903,7 +903,7 @@
       </div>
 
       <div class="footer-btns">
-        <button type="button" class="btn" onclick="backMenu()">← মেনু / গেইম বদলান</button>
+        <button type="button" class="btn" onclick="backMenu()">← মেনু</button>
         <button id="pauseBtn" type="button" class="btn" onclick="togglePause()">⏸️ Pause</button>
         <button type="button" class="btn" onclick="restartMatch()">🔄 আবার খেলুন</button>
       </div>
@@ -921,10 +921,10 @@
         <button type="button" class="primary-btn" style="flex:1;padding:10px;font-size:13px;" onclick="restartMatch()">আবার খেলুন</button>
       </div>
     </div>
-    <div class="modal-made-by">MADE BY LABIB</div>
+    <div class="modal-made-by">MADE BY LABIB AL AHSAN</div>
   </div>
 
-  <footer class="made-by">MADE BY LABIB</footer>
+  <footer class="made-by">MADE BY LABIB AL AHSAN</footer>
 
   <div id="toast" class="toast">কপি করা হয়েছে!</div>
 
