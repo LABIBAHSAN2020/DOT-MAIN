@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GAME HAVEN</title>
+  <title>গেইম হাব: ডট গেম, টিক ট্যাক টো ও 3D বেঞ্চ পেন ফাইট</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -125,78 +125,101 @@
       backdrop-filter: blur(16px);
     }
 
-    .game-hub-grid {
+    .launcher-heading {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      text-align: center;
+      color: var(--text-main);
+    }
+    .launcher-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
     }
-    @media (max-width: 520px) {
-      .game-hub-grid {
+    @media (max-width: 540px) {
+      .launcher-grid {
         grid-template-columns: 1fr;
       }
     }
-    .game-choice-card {
+    .launcher-card {
       text-align: left;
       background: var(--surface-bg);
       border: 2px solid var(--btn-border);
-      border-radius: 16px;
-      padding: 13px 12px;
+      border-radius: 18px;
+      padding: 18px 14px;
       color: var(--text-main);
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
     }
-    .game-choice-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(168, 85, 247, 0.55);
+    .launcher-card:hover {
+      transform: translateY(-4px);
     }
-    .game-choice-card.active.dots {
+    .launcher-card.dots:hover {
       border-color: #a855f7;
-      background: linear-gradient(145deg, rgba(168, 85, 247, 0.22), rgba(15, 23, 42, 0.85));
-      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.25);
+      box-shadow: 0 14px 28px rgba(168, 85, 247, 0.25);
     }
-    .game-choice-card.active.ttt {
+    .launcher-card.ttt:hover {
       border-color: #eab308;
-      background: linear-gradient(145deg, rgba(234, 179, 8, 0.2), rgba(15, 23, 42, 0.85));
-      box-shadow: 0 10px 24px rgba(234, 179, 8, 0.22);
+      box-shadow: 0 14px 28px rgba(234, 179, 8, 0.24);
     }
-    .game-choice-card.active.pen {
+    .launcher-card.pen:hover {
       border-color: #06b6d4;
-      background: linear-gradient(145deg, rgba(6, 182, 212, 0.22), rgba(15, 23, 42, 0.85));
-      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.24);
+      box-shadow: 0 14px 28px rgba(6, 182, 212, 0.25);
     }
-    body.day .game-choice-card.active.dots {
-      background: rgba(168, 85, 247, 0.14);
+    .launcher-icon {
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 10px;
     }
-    body.day .game-choice-card.active.ttt {
-      background: rgba(234, 179, 8, 0.16);
-    }
-    body.day .game-choice-card.active.pen {
-      background: rgba(6, 182, 212, 0.16);
-    }
-    .game-choice-badge {
+    .launcher-badge {
       display: inline-block;
       font-size: 10px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.18);
       color: var(--text-muted);
       margin-bottom: 6px;
     }
-    .game-choice-card.active .game-choice-badge {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--text-main);
-    }
-    .game-choice-title {
-      font-size: 15px;
+    .launcher-title {
+      font-size: 16px;
       font-weight: 800;
-      margin: 0 0 3px;
+      margin: 0 0 4px;
     }
-    .game-choice-desc {
-      font-size: 11px;
+    .launcher-desc {
+      font-size: 11.5px;
       color: var(--text-muted);
-      line-height: 1.35;
+      line-height: 1.4;
+    }
+    .launcher-cta {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #22d3ee;
+    }
+    .launcher-card.dots .launcher-cta { color: #c084fc; }
+    .launcher-card.ttt .launcher-cta { color: #facc15; }
+    body.day .launcher-card.dots .launcher-cta { color: #7e22ce; }
+    body.day .launcher-card.ttt .launcher-cta { color: #a16207; }
+    body.day .launcher-card.pen .launcher-cta { color: #0e7490; }
+
+    .lobby-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .selected-game-pill {
+      font-size: 14px;
+      font-weight: 800;
     }
 
     label {
@@ -472,7 +495,10 @@
     }
     body.day .err-msg { color: #be123c; }
 
-    #gameView { display: none; }
+    #gameLobbyView,
+    #gameView {
+      display: none;
+    }
 
     .room-bar {
       display: none;
@@ -722,8 +748,8 @@
   <div class="wrap">
     <div class="top-bar">
       <div>
-        <h1 id="mainTitle" class="title">GAME HAVEN</h1>
-        <div id="mainSub" class="sub">CHOSE A GAME: <span class="purple">Dots &amp; Boxes</span>, <span class="yellow">Tic Tac Toe</span> বা <span class="cyan">Pen Fight</span></div>
+        <h1 id="mainTitle" class="title">গেইম হাব</h1>
+        <div id="mainSub" class="sub">নিচের ৩টি গেইমের যেকোনো একটিতে ক্লিক করুন</div>
       </div>
       <div style="display:flex;gap:8px;">
         <button id="themeBtn" type="button" class="btn" onclick="toggleTheme()">☀️ Day</button>
@@ -731,39 +757,61 @@
       </div>
     </div>
 
-    <!-- MAIN MENU -->
-    <div id="menuView" class="card">
-      <div class="game-hub-grid">
-        <button id="hubDots" type="button" class="game-choice-card active dots" onclick="selectGameType('dots')">
-          <span class="game-choice-badge">1ST GAME</span>
-          <div class="game-choice-title">Dots &amp; Boxes</div>
-          <div class="game-choice-desc">ENJOY</div>
+    <!-- STEP 1: ONLY THE 3 GAME OPTIONS SHOWN ON ENTRY -->
+    <div id="gameLauncherView" class="card">
+      <div class="launcher-heading">কোন গেইমটি খেলতে চান?</div>
+      <div class="launcher-grid">
+        <button type="button" class="launcher-card dots" onclick="openGameLobby('dots')">
+          <div>
+            <div class="launcher-icon">🟦</div>
+            <span class="launcher-badge">১ম গেইম</span>
+            <h2 class="launcher-title">Dots &amp; Boxes</h2>
+            <div class="launcher-desc">লাইন টেনে বক্স দখল করুন, বোনাস চাল নিন</div>
+          </div>
+          <div class="launcher-cta">খেলুন →</div>
         </button>
-        <button id="hubTtt" type="button" class="game-choice-card ttt" onclick="selectGameType('ttt')">
-          <span class="game-choice-badge">2ND GAME</span>
-          <div class="game-choice-title">Tic Tac Toe</div>
-          <div class="game-choice-desc"></div>
+
+        <button type="button" class="launcher-card ttt" onclick="openGameLobby('ttt')">
+          <div>
+            <div class="launcher-icon">❌</div>
+            <span class="launcher-badge">২য় গেইম (৩×৩)</span>
+            <h2 class="launcher-title">Tic Tac Toe</h2>
+            <div class="launcher-desc">X / O মিলিয়ে লাইন গড়ুন, হার্ড AIসহ</div>
+          </div>
+          <div class="launcher-cta">খেলুন →</div>
         </button>
-        <button id="hubPen" type="button" class="game-choice-card pen" onclick="selectGameType('pen')">
-          <span class="game-choice-badge">3RD GAME</span>
-          <div class="game-choice-title">Pen Fight</div>
-          <div class="game-choice-desc">CHALLANCE</div>
+
+        <button type="button" class="launcher-card pen" onclick="openGameLobby('pen')">
+          <div>
+            <div class="launcher-icon">🖊️</div>
+            <span class="launcher-badge">3D বেঞ্চ</span>
+            <h2 class="launcher-title">3D Pen Fight</h2>
+            <div class="launcher-desc">3D কাঠের বেঞ্চে 3D কলম ফাইট ও কলম চেঞ্জ</div>
+          </div>
+          <div class="launcher-cta">খেলুন →</div>
         </button>
       </div>
+    </div>
 
-      <label for="nameInput">PLAYER NAME</label>
+    <!-- STEP 2: SELECTED GAME OPTIONS / LOBBY -->
+    <div id="gameLobbyView" class="card">
+      <div class="lobby-top-row">
+        <div id="selectedGameBadge" class="selected-game-pill">গেইম অপশন</div>
+        <button type="button" class="btn" style="padding:6px 11px;font-size:12px;" onclick="backToThreeGames()">← ৩ গেইমে ফিরুন</button>
+      </div>
+
+      <label for="nameInput">আপনার নাম</label>
       <input id="nameInput" type="text" maxlength="16" placeholder="যেমন: লাবিব" />
 
       <div class="tabs">
-        <button id="tCreate" type="button" class="tab-btn active" onclick="setTab('create')">➕ রুমে তৈরি</button>
-        <button id="tJoin" type="button" class="tab-btn" onclick="setTab('join')">🔗 রুমে যোগদান</button>
-        <button id="tMulti" type="button" class="tab-btn" onclick="setTab('multi')">👥  প্লেয়ার</button>
+        <button id="tCreate" type="button" class="tab-btn active" onclick="setTab('create')">➕ রুম তৈরি</button>
+        <button id="tJoin" type="button" class="tab-btn" onclick="setTab('join')">🔗 রুম যোগদান</button>
+        <button id="tMulti" type="button" class="tab-btn" onclick="setTab('multi')">👥 লোকাল প্লেয়ার</button>
         <button id="tAi" type="button" class="tab-btn" onclick="setTab('ai')">🤖 কম্পিউটার</button>
       </div>
 
-      <!-- Pen Style Changer in Menu -->
       <div id="penStylePanel" class="panel-box" style="display:none;">
-        <div style="font-size:12px;font-weight:800;">(3D Pen Style)</div>
+        <div style="font-size:12px;font-weight:800;">কলম চেঞ্জ করুন (3D Pen Style)</div>
         <div class="pen-style-grid">
           <button id="penOptBallpoint" type="button" class="pen-style-btn active" onclick="setPenStyle('ballpoint')">
             🖊️ Ballpoint Pen
@@ -857,15 +905,15 @@
         <div class="ai-row">
           <button id="lvlEasy" type="button" class="ai-lvl" onclick="setAi('easy')">সহজ</button>
           <button id="lvlMedium" type="button" class="ai-lvl" onclick="setAi('medium')">মাঝারি</button>
-          <button id="lvlHard" type="button" class="ai-lvl active" onclick="setAi('hard')">কঠিন</button>
+          <button id="lvlHard" type="button" class="ai-lvl active" onclick="setAi('hard')">অনেক কঠিন</button>
         </div>
-        <button type="button" class="primary-btn ai-btn" onclick="startAi()">খেলা শুরু করুন</button>
+        <button type="button" class="primary-btn ai-btn" onclick="startAi()">কম্পিউটারের সাথে খেলা শুরু করুন</button>
       </div>
 
       <div id="errBox" class="err-msg"></div>
     </div>
 
-    <!-- GAME VIEW -->
+    <!-- STEP 3: GAME VIEW -->
     <div id="gameView">
       <div id="roomBar" class="card room-bar">
         <div>
@@ -903,7 +951,7 @@
       </div>
 
       <div class="footer-btns">
-        <button type="button" class="btn" onclick="backMenu()">← মেনু</button>
+        <button type="button" class="btn" onclick="backToThreeGames()">← ৩ গেইম</button>
         <button id="pauseBtn" type="button" class="btn" onclick="togglePause()">⏸️ Pause</button>
         <button type="button" class="btn" onclick="restartMatch()">🔄 আবার খেলুন</button>
       </div>
@@ -917,14 +965,14 @@
       <h2 id="winnerAnnouncement" class="congrats-title-line">অভিনন্দন প্লেয়ার জিতেছেন</h2>
       <div id="modalScoreSummary" class="modal-score-summary"></div>
       <div class="modal-actions">
-        <button type="button" class="btn" style="flex:1;" onclick="backMenu()">মেনু</button>
+        <button type="button" class="btn" style="flex:1;" onclick="backToThreeGames()">৩ গেইম</button>
         <button type="button" class="primary-btn" style="flex:1;padding:10px;font-size:13px;" onclick="restartMatch()">আবার খেলুন</button>
       </div>
     </div>
-    <div class="modal-made-by">MADE BY LABIB AL AHSAN</div>
+    <div class="modal-made-by">MADE BY LABIB</div>
   </div>
 
-  <footer class="made-by">MADE BY LABIB AL AHSAN</footer>
+  <footer class="made-by">MADE BY LABIB</footer>
 
   <div id="toast" class="toast">কপি করা হয়েছে!</div>
 
@@ -966,7 +1014,7 @@
       marker:    { name: 'Marker',    len: 48, thick: 18, radius: 20, speedMult: 0.92, dmgMult: 1.35, friction: 0.13 }
     };
 
-    let selectedGame = 'dots'; // 'dots' | 'ttt' | 'pen'
+    let selectedGame = 'dots';
     let selectedPenStyle = 'ballpoint';
     let activeTab = 'create';
     let isDay = false;
@@ -983,7 +1031,6 @@
 
     let rows = 4;
     let cols = 4;
-    const tttSize = 3;
     let tttCells = Array(9).fill(0);
     let tttWinIndices = [];
 
@@ -1002,7 +1049,6 @@
     let edgeAnimStart = 0;
     let animFrameId = null;
 
-    // 3D Wooden Bench Pen Fight state
     const PEN_W = 480;
     const PEN_H = 470;
     const BENCH = { x: 42, y: 34, w: 396, h: 332, plankDepth: 22, legHeight: 46 };
@@ -1035,11 +1081,57 @@
       setTimeout(() => t.classList.remove('show'), 1800);
     }
 
-    function updateGridPanelVisibility() {
+    function updateLobbyPanels() {
       const panel = document.getElementById('gridPanel');
       const penPanel = document.getElementById('penStylePanel');
       panel.style.display = (selectedGame === 'dots' && activeTab !== 'join') ? 'block' : 'none';
       penPanel.style.display = (selectedGame === 'pen') ? 'block' : 'none';
+    }
+
+    function openGameLobby(gameType) {
+      selectedGame = gameType;
+      showErr('');
+
+      const badgeEl = document.getElementById('selectedGameBadge');
+      if (gameType === 'dots') {
+        document.getElementById('mainTitle').textContent = 'Dots & Boxes';
+        document.getElementById('mainSub').innerHTML = 'আপনি: <span class="purple">বেগুনী</span> • শক্তিশালী AI: <span class="yellow">হলুদ</span>';
+        badgeEl.innerHTML = '🟦 নির্বাচিত গেইম: <span class="purple">Dots &amp; Boxes</span>';
+        syncSliders();
+      } else if (gameType === 'ttt') {
+        document.getElementById('mainTitle').textContent = 'Tic Tac Toe (৩×৩)';
+        document.getElementById('mainSub').innerHTML = 'X: <span class="purple">বেগুনী</span> • O: <span class="yellow">হলুদ</span> • বোর্ড: ৩×৩';
+        badgeEl.innerHTML = '❌ নির্বাচিত গেইম: <span class="yellow">Tic Tac Toe (৩×৩)</span>';
+      } else {
+        document.getElementById('mainTitle').textContent = '3D Pen Fight';
+        document.getElementById('mainSub').innerHTML = '3D কাঠের বেঞ্চে 3D কলম ফাইট • <span class="cyan">কলম চেঞ্জ অপশনসহ</span>';
+        badgeEl.innerHTML = '🖊️ নির্বাচিত গেইম: <span class="cyan">3D Pen Fight (3D বেঞ্চ)</span>';
+      }
+
+      updateLobbyPanels();
+      document.getElementById('gameLauncherView').style.display = 'none';
+      document.getElementById('gameView').style.display = 'none';
+      document.getElementById('gameLobbyView').style.display = 'block';
+    }
+
+    function backToThreeGames() {
+      stopTimers();
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (unsub) { unsub(); unsub = null; }
+      mode = null;
+      roomId = null;
+      isPaused = false;
+      waitingForSecondPlayer = false;
+      syncPauseButton();
+      showErr('');
+
+      document.getElementById('congratsModal').classList.remove('show');
+      document.getElementById('gameView').style.display = 'none';
+      document.getElementById('gameLobbyView').style.display = 'none';
+      document.getElementById('gameLauncherView').style.display = 'block';
+
+      document.getElementById('mainTitle').textContent = 'গেইম হাব';
+      document.getElementById('mainSub').textContent = 'নিচের ৩টি গেইমের যেকোনো একটিতে ক্লিক করুন';
     }
 
     function setPenStyle(styleKey) {
@@ -1064,27 +1156,6 @@
       if (selectedGame === 'pen') {
         drawPenArena();
       }
-    }
-
-    function selectGameType(gameType) {
-      selectedGame = gameType;
-      document.getElementById('hubDots').classList.toggle('active', gameType === 'dots');
-      document.getElementById('hubTtt').classList.toggle('active', gameType === 'ttt');
-      document.getElementById('hubPen').classList.toggle('active', gameType === 'pen');
-
-      if (gameType === 'dots') {
-        document.getElementById('mainTitle').textContent = 'ডট গেম (Dots & Boxes)';
-        document.getElementById('mainSub').innerHTML = 'আপনি: <span class="purple">বেগুনী</span> • কম্পিউটার: <span class="yellow">হলুদ</span>';
-        syncSliders();
-      } else if (gameType === 'ttt') {
-        document.getElementById('mainTitle').textContent = 'টিক ট্যাক টো (Tic Tac Toe 3×3)';
-        document.getElementById('mainSub').innerHTML = 'X: <span class="purple">বেগুনী</span> • O: <span class="yellow">হলুদ</span> • বোর্ড: ৩×৩';
-      } else {
-        document.getElementById('mainTitle').textContent = '3D বেঞ্চ পেন ফাইট (3D Bench Pen Fight)';
-        document.getElementById('mainSub').innerHTML = '3D কাঠের বেঞ্চে 3D কলম ফাইট • <span class="cyan">সবকিছু 3D ও কলম চেঞ্জ</span>';
-      }
-      updateGridPanelVisibility();
-      showErr('');
     }
 
     function applyCustomColor(hex) {
@@ -1194,7 +1265,7 @@
         document.getElementById('t' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === tab);
         document.getElementById('p' + k[0].toUpperCase() + k.slice(1)).style.display = k === tab ? 'block' : 'none';
       });
-      updateGridPanelVisibility();
+      updateLobbyPanels();
       if (tab === 'multi') renderMultiNameInputs();
     }
 
@@ -1271,7 +1342,7 @@
           lastPenFrameTime = performance.now();
           penRafId = requestAnimationFrame(stepPenPhysics);
         } else if (mode === 'ai' && turn === 2 && !penMoving) {
-          aiTimer = setTimeout(aiMove, 700);
+          aiTimer = setTimeout(aiMove, 450);
         }
       }
       updateHeader();
@@ -1399,7 +1470,8 @@
     }
 
     function openGameView() {
-      document.getElementById('menuView').style.display = 'none';
+      document.getElementById('gameLauncherView').style.display = 'none';
+      document.getElementById('gameLobbyView').style.display = 'none';
       document.getElementById('gameView').style.display = 'block';
       document.getElementById('roomBar').style.display = mode === 'online' ? 'flex' : 'none';
       document.getElementById('penHelp').style.display = selectedGame === 'pen' ? 'block' : 'none';
@@ -1423,27 +1495,12 @@
       if (!waitingForSecondPlayer) {
         resetTurnClock();
         if (selectedGame === 'pen' && mode === 'ai' && turn === 2) {
-          aiTimer = setTimeout(penAiMove, 700);
+          aiTimer = setTimeout(penAiMove, 650);
         }
       } else {
         clearInterval(countdownInterval);
         updateClockUI();
       }
-    }
-
-    function backMenu() {
-      stopTimers();
-      if (animFrameId) cancelAnimationFrame(animFrameId);
-      if (unsub) { unsub(); unsub = null; }
-      mode = null;
-      roomId = null;
-      isPaused = false;
-      waitingForSecondPlayer = false;
-      syncPauseButton();
-      document.getElementById('congratsModal').classList.remove('show');
-      document.getElementById('gameView').style.display = 'none';
-      document.getElementById('menuView').style.display = 'block';
-      updateGridPanelVisibility();
     }
 
     function startAi() {
@@ -1529,7 +1586,7 @@
         }
         const d = snap.data();
         if (d.gameType === 'ttt' || d.gameType === 'dots' || d.gameType === 'pen') {
-          selectGameType(d.gameType);
+          selectedGame = d.gameType;
         }
         const joinName = getName('প্লেয়ার ২');
         await window.fb.updateDoc(ref, { p2Name: joinName, status: 'playing' });
@@ -1641,7 +1698,7 @@
       if (!stillWaiting) {
         resetTurnClock();
         if (selectedGame === 'pen' && mode === 'ai' && turn === 2) {
-          aiTimer = setTimeout(penAiMove, 700);
+          aiTimer = setTimeout(penAiMove, 650);
         }
       } else {
         updateClockUI();
@@ -1887,13 +1944,11 @@
     function draw3DWoodenBench() {
       const floorY = BENCH.y + BENCH.h + BENCH.plankDepth + BENCH.legHeight;
 
-      // Ground shadow under 3D bench
       ctx.fillStyle = isDay ? 'rgba(15, 23, 42, 0.16)' : 'rgba(0, 0, 0, 0.55)';
       ctx.beginPath();
       ctx.ellipse(BENCH.x + BENCH.w * 0.5, floorY + 6, BENCH.w * 0.52, 14, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 3D Bench Legs (Left & Right thick wooden legs)
       const legGrad = ctx.createLinearGradient(0, BENCH.y + BENCH.h, 0, floorY);
       legGrad.addColorStop(0, isDay ? '#78350f' : '#451a03');
       legGrad.addColorStop(1, isDay ? '#451a03' : '#270e02');
@@ -1907,11 +1962,9 @@
       ctx.roundRect(BENCH.x + BENCH.w - 44, BENCH.y + BENCH.h + 10, 26, BENCH.legHeight, 5);
       ctx.fill();
 
-      // Cross stretcher bar between 3D legs
       ctx.fillStyle = isDay ? '#92400e' : '#5c2406';
       ctx.fillRect(BENCH.x + 42, BENCH.y + BENCH.h + 26, BENCH.w - 84, 9);
 
-      // 3D Bench Front Apron / Plank Thickness
       const apronGrad = ctx.createLinearGradient(0, BENCH.y + BENCH.h, 0, BENCH.y + BENCH.h + BENCH.plankDepth);
       apronGrad.addColorStop(0, isDay ? '#b45309' : '#78350f');
       apronGrad.addColorStop(1, isDay ? '#78350f' : '#451a03');
@@ -1920,7 +1973,6 @@
       ctx.roundRect(BENCH.x, BENCH.y + BENCH.h, BENCH.w, BENCH.plankDepth, [0, 0, 8, 8]);
       ctx.fill();
 
-      // 3D Bench Top Surface (4 horizontal wooden bench slats with 3D perspective bevel)
       const plankCount = 4;
       const gap = 4;
       const plankH = (BENCH.h - gap * (plankCount - 1)) / plankCount;
@@ -1942,7 +1994,6 @@
         ctx.roundRect(BENCH.x, py, BENCH.w, plankH, 4);
         ctx.fill();
 
-        // Subtle wood grain line
         ctx.strokeStyle = isDay ? 'rgba(120, 53, 15, 0.22)' : 'rgba(254, 243, 199, 0.08)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -1951,7 +2002,6 @@
         ctx.stroke();
       }
 
-      // 3D Bench Top Rim Highlight
       ctx.strokeStyle = isDay ? '#fbbf24' : '#d97706';
       ctx.lineWidth = 2;
       ctx.strokeRect(BENCH.x, BENCH.y, BENCH.w, BENCH.h);
@@ -1962,7 +2012,6 @@
       const spec = PEN_SPECS[p.style] || PEN_SPECS.ballpoint;
       const lift = p.zLift || 0;
 
-      // 3D ground shadow shifts further when pen lifts/moves fast
       ctx.save();
       ctx.translate(p.x + 6 + lift * 0.5, p.y + 10 + lift * 0.7);
       ctx.rotate(p.angle);
@@ -1985,7 +2034,6 @@
 
       ctx.rotate(p.angle);
 
-      // 3D cylindrical gradient along pen thickness
       const grad = ctx.createLinearGradient(0, -spec.thick / 2, 0, spec.thick / 2);
       grad.addColorStop(0, pal.light);
       grad.addColorStop(0.35, pal.stroke);
@@ -1996,7 +2044,6 @@
       ctx.roundRect(-spec.len / 2, -spec.thick / 2, spec.len, spec.thick, spec.thick / 2);
       ctx.fill();
 
-      // Style details: Fountain nib, Gel grip, Marker band, Ballpoint tip
       if (p.style === 'fountain') {
         ctx.fillStyle = '#f8fafc';
         ctx.beginPath();
@@ -2025,7 +2072,6 @@
 
       ctx.restore();
 
-      // 3D Floating Label above pen
       ctx.font = "800 11px 'Hind Siliguri', Arial, sans-serif";
       ctx.textAlign = 'center';
       ctx.fillStyle = isDay ? '#0f172a' : '#f8fafc';
@@ -2041,7 +2087,6 @@
 
       draw3DWoodenBench();
 
-      // Drag 3D aim vector & power %
       if (penDrag && penDrag.active) {
         const dx = penDrag.startX - penDrag.currX;
         const dy = penDrag.startY - penDrag.currY;
@@ -2305,7 +2350,7 @@
       doTttMove(chosen, 2);
     }
 
-    /* ---------------- DOTS & BOXES MASTER CHAIN & DOUBLE-CROSS AI ---------------- */
+    /* ---------------- STRONGER DOTS & BOXES AI ENGINE ---------------- */
     function boxSides(br, bc, hMap = hEdges, vMap = vEdges) {
       if (br < 0 || br >= rows || bc < 0 || bc >= cols) return 0;
       let n = 0;
@@ -2437,7 +2482,7 @@
       drawBoard();
 
       if (mode === 'ai' && !gameEnded && !isPaused && turn === 2) {
-        aiTimer = setTimeout(aiMove, 750);
+        aiTimer = setTimeout(aiMove, 420);
       }
     }
 
@@ -2483,19 +2528,21 @@
       return total;
     }
 
-    function simulateGreedyChainSweep(hMap, vMap) {
+    // Simulates how many consecutive boxes a player can sweep starting from current state
+    function simulateChainGain(playerId, hMap, vMap) {
       const simH = { ...hMap };
       const simV = { ...vMap };
       let swept = 0;
       let found = true;
+
       while (found) {
         found = false;
         const avail = getAllAvailableMoves(simH, simV);
         for (const m of avail) {
-          const res = applyMoveToMaps(m, 1, simH, simV);
+          const res = applyMoveToMaps(m, playerId, simH, simV);
           if (res.completed > 0) {
-            if (m.type === 'h') simH[`${m.r},${m.c}`] = 1;
-            else simV[`${m.r},${m.c}`] = 1;
+            if (m.type === 'h') simH[`${m.r},${m.c}`] = playerId;
+            else simV[`${m.r},${m.c}`] = playerId;
             swept += res.completed;
             found = true;
             break;
@@ -2505,18 +2552,19 @@
       return swept;
     }
 
-    function hasAnySafeMove(hMap, vMap) {
-      const avail = getAllAvailableMoves(hMap, vMap);
-      for (const m of avail) {
-        const res = applyMoveToMaps(m, 2, hMap, vMap);
-        if (res.completed === 0 && simulateGreedyChainSweep(res.th, res.tv) === 0) {
-          return true;
-        }
-      }
-      return false;
+    // Evaluates how dangerous a move is: does it give opponent a free box or open a 3-sided box?
+    function evaluateSacrificeCost(move, hMap, vMap) {
+      const res = applyMoveToMaps(move, 2, hMap, vMap);
+      const oppImmediateGain = simulateChainGain(1, res.th, res.tv);
+      const newThreeSided = countBoxesWithSides(3, res.th, res.tv) - countBoxesWithSides(3, hMap, vMap);
+      return { oppImmediateGain, newThreeSided, th: res.th, tv: res.tv };
     }
 
-    function getMasterHardDotsMove(moves) {
+    function getStrongDotsMove(moves, level) {
+      const totalBoxes = rows * cols;
+      const claimedCount = Object.keys(boxes).length;
+      const remainingBoxes = totalBoxes - claimedCount;
+
       const captureMoves = [];
       const nonCaptureMoves = [];
 
@@ -2526,34 +2574,55 @@
         else nonCaptureMoves.push({ m, ...res });
       }
 
+      // 1. If AI can capture boxes right now
       if (captureMoves.length > 0) {
-        const totalCurrentChain = simulateGreedyChainSweep(hEdges, vEdges);
-        const remainingBoxes = rows * cols - Object.keys(boxes).length;
-
-        if (totalCurrentChain === 2 && remainingBoxes > 2 && !hasAnySafeMove(hEdges, vEdges)) {
-          for (const nc of nonCaptureMoves) {
-            const oppSweep = simulateGreedyChainSweep(nc.th, nc.tv);
-            if (oppSweep === 2) {
-              return nc.m;
-            }
+        // Hard-hearted rule: if total chain is 2 boxes and opponent would take them and still have to sacrifice,
+        // sometimes giving 2 boxes forces opponent to hand back an open chain or endgame advantage.
+        if (level === 'hard' && remainingBoxes >= 4) {
+          const bestCap = [...captureMoves].sort((a, b) => b.completed - a.completed)[0];
+          const afterCapOppGain = simulateChainGain(1, bestCap.th, bestCap.tv);
+          // If capturing 1 box leaves a chain of 2 where opponent takes 2 and has a safe move vs forced give,
+          // prefer capturing as much as possible in one streak.
+          if (afterCapOppGain === 0) {
+            return bestCap.m;
           }
         }
 
+        // Capture the move that completes most boxes or unlocks further captures
         captureMoves.sort((a, b) => {
-          const aPost = simulateGreedyChainSweep(a.th, a.tv);
-          const bPost = simulateGreedyChainSweep(b.th, b.tv);
-          return (b.completed * 100 + bPost * 10) - (a.completed * 100 + aPost * 10);
+          const aFollow = simulateChainGain(2, a.th, a.tv);
+          const bFollow = simulateChainGain(2, b.th, b.tv);
+          return (b.completed * 100 + bFollow * 25) - (a.completed * 100 + aFollow * 25);
         });
         return captureMoves[0].m;
       }
 
-      const safeMoves = nonCaptureMoves.filter(nc => simulateGreedyChainSweep(nc.th, nc.tv) === 0);
+      // 2. Non-capturing moves: classify safe moves (give 0 immediate boxes to opponent)
+      const safeMoves = nonCaptureMoves.filter(nc => simulateChainGain(1, nc.th, nc.tv) === 0);
 
       if (safeMoves.length > 0) {
         safeMoves.sort((a, b) => {
+          const aThrees = countBoxesWithSides(3, a.th, a.tv);
+          const bThrees = countBoxesWithSides(3, b.th, b.tv);
+          if (aThrees !== bThrees) return aThrees - bThrees;
+
           const aTwos = countBoxesWithSides(2, a.th, a.tv);
           const bTwos = countBoxesWithSides(2, b.th, b.tv);
           if (aTwos !== bTwos) return aTwos - bTwos;
+
+          if (level === 'hard') {
+            // Check 1-ply opponent response: does opponent also have safe moves after this?
+            const aOppSafe = getAllAvailableMoves(a.th, a.tv).some(
+              om => applyMoveToMaps(om, 1, a.th, a.tv).completed === 0 &&
+                    simulateChainGain(2, applyMoveToMaps(om, 1, a.th, a.tv).th, applyMoveToMaps(om, 1, a.th, a.tv).tv) === 0
+            );
+            const bOppSafe = getAllAvailableMoves(b.th, b.tv).some(
+              om => applyMoveToMaps(om, 1, b.th, b.tv).completed === 0 &&
+                    simulateChainGain(2, applyMoveToMaps(om, 1, b.th, b.tv).th, applyMoveToMaps(om, 1, b.th, b.tv).tv) === 0
+            );
+            if (aOppSafe !== bOppSafe) return aOppSafe ? -1 : 1;
+          }
+
           const aDist = Math.hypot(a.m.r - rows / 2, a.m.c - cols / 2);
           const bDist = Math.hypot(b.m.r - rows / 2, b.m.c - cols / 2);
           return aDist - bDist;
@@ -2561,11 +2630,15 @@
         return safeMoves[0].m;
       }
 
+      // 3. Forced sacrifice: no completely safe move exists, minimize boxes given to opponent
       nonCaptureMoves.sort((a, b) => {
-        const oppGainA = simulateGreedyChainSweep(a.th, a.tv);
-        const oppGainB = simulateGreedyChainSweep(b.th, b.tv);
-        if (oppGainA !== oppGainB) return oppGainA - oppGainB;
-        return countBoxesWithSides(3, a.th, a.tv) - countBoxesWithSides(3, b.th, b.tv);
+        const oppA = simulateChainGain(1, a.th, a.tv);
+        const oppB = simulateChainGain(1, b.th, b.tv);
+        if (oppA !== oppB) return oppA - oppB;
+
+        const threeA = countBoxesWithSides(3, a.th, a.tv);
+        const threeB = countBoxesWithSides(3, b.th, b.tv);
+        return threeA - threeB;
       });
 
       return nonCaptureMoves[0].m;
@@ -2585,32 +2658,16 @@
       if (!moves.length) return;
 
       let chosen = null;
-
       if (aiLevel === 'easy') {
-        chosen = moves[Math.floor(Math.random() * moves.length)];
-      } else if (aiLevel === 'medium') {
-        let bestCapture = null;
-        let maxCaps = 0;
-        for (const m of moves) {
-          const { completed } = applyMoveToMaps(m, 2, hEdges, vEdges);
-          if (completed > maxCaps) {
-            maxCaps = completed;
-            bestCapture = m;
-          }
-        }
-        if (bestCapture) {
-          chosen = bestCapture;
+        // Easy still grabs obvious 1-step captures occasionally, otherwise random
+        const caps = moves.filter(m => applyMoveToMaps(m, 2, hEdges, vEdges).completed > 0);
+        if (caps.length > 0 && Math.random() < 0.45) {
+          chosen = caps[Math.floor(Math.random() * caps.length)];
         } else {
-          const prevThrees = countBoxesWithSides(3, hEdges, vEdges);
-          const safe = moves.filter(m => {
-            const { th, tv } = applyMoveToMaps(m, 2, hEdges, vEdges);
-            return countBoxesWithSides(3, th, tv) <= prevThrees;
-          });
-          const pool = safe.length ? safe : moves;
-          chosen = pool[Math.floor(Math.random() * pool.length)];
+          chosen = moves[Math.floor(Math.random() * moves.length)];
         }
       } else {
-        chosen = getMasterHardDotsMove(moves);
+        chosen = getStrongDotsMove(moves, aiLevel);
       }
 
       if (chosen) doMove(chosen.type, chosen.r, chosen.c, 2);
