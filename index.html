@@ -768,27 +768,27 @@
             <h2 class="launcher-title">Dots &amp; Boxes</h2>
             <div class="launcher-desc">লাইন টেনে বক্স দখল করুন, বোনাস চাল নিন</div>
           </div>
-          <div class="launcher-cta">খেলুন →</div>
+          <div class="launcher-cta">START →</div>
         </button>
 
         <button type="button" class="launcher-card ttt" onclick="openGameLobby('ttt')">
           <div>
             <div class="launcher-icon">❌</div>
-            <span class="launcher-badge">২য় গেইম (৩×৩)</span>
+            <span class="launcher-badge">২য় গেইম</span>
             <h2 class="launcher-title">Tic Tac Toe</h2>
-            <div class="launcher-desc">X / O মিলিয়ে লাইন গড়ুন, হার্ড AIসহ</div>
+            <div class="launcher-desc">X / O মিলিয়ে লাইন গড়ুন</div>
           </div>
-          <div class="launcher-cta">খেলুন →</div>
+          <div class="launcher-cta">START →</div>
         </button>
 
         <button type="button" class="launcher-card pen" onclick="openGameLobby('pen')">
           <div>
             <div class="launcher-icon">🖊️</div>
-            <span class="launcher-badge">3D বেঞ্চ</span>
+            <span class="launcher-badge">৩য় গেইম</span>
             <h2 class="launcher-title">3D Pen Fight</h2>
-            <div class="launcher-desc">3D কাঠের বেঞ্চে 3D কলম ফাইট ও কলম চেঞ্জ</div>
+            <div class="launcher-desc">3D কাঠের বেঞ্চে 3D কলম ফাইট</div>
           </div>
-          <div class="launcher-cta">খেলুন →</div>
+          <div class="launcher-cta">START →</div>
         </button>
       </div>
     </div>
@@ -800,18 +800,18 @@
         <button type="button" class="btn" style="padding:6px 11px;font-size:12px;" onclick="backToThreeGames()">← ৩ গেইমে ফিরুন</button>
       </div>
 
-      <label for="nameInput">আপনার নাম</label>
+      <label for="nameInput">PLAYER NAME</label>
       <input id="nameInput" type="text" maxlength="16" placeholder="যেমন: লাবিব" />
 
       <div class="tabs">
-        <button id="tCreate" type="button" class="tab-btn active" onclick="setTab('create')">➕ রুম তৈরি</button>
+        <button id="tCreate" type="button" class="tab-btn active" onclick="setTab('create')">➕ রুমে তৈরি</button>
         <button id="tJoin" type="button" class="tab-btn" onclick="setTab('join')">🔗 রুম যোগদান</button>
         <button id="tMulti" type="button" class="tab-btn" onclick="setTab('multi')">👥 লোকাল প্লেয়ার</button>
         <button id="tAi" type="button" class="tab-btn" onclick="setTab('ai')">🤖 কম্পিউটার</button>
       </div>
 
       <div id="penStylePanel" class="panel-box" style="display:none;">
-        <div style="font-size:12px;font-weight:800;">কলম চেঞ্জ করুন (3D Pen Style)</div>
+        <div style="font-size:12px;font-weight:800;">CHANGE YOUR PEN</div>
         <div class="pen-style-grid">
           <button id="penOptBallpoint" type="button" class="pen-style-btn active" onclick="setPenStyle('ballpoint')">
             🖊️ Ballpoint Pen
@@ -873,7 +873,7 @@
       <div id="timerPanel" class="panel-box timer-row">
         <div>
           <div style="font-size:12px;font-weight:800;">প্রতি চালের টাইমার (সেকেন্ড)</div>
-          <div style="font-size:11px;color:var(--text-muted);">সময় শেষ হলে অটোমেটিক চাল দেওয়া হবে</div>
+          <div style="font-size:11px;color:var(--text-muted);">সময় শেষ হলে স্বয়ংক্রিয় চাল হয়ে যাবে</div>
         </div>
         <input id="timerInput" type="number" min="3" max="300" value="15" />
       </div>
@@ -905,9 +905,9 @@
         <div class="ai-row">
           <button id="lvlEasy" type="button" class="ai-lvl" onclick="setAi('easy')">সহজ</button>
           <button id="lvlMedium" type="button" class="ai-lvl" onclick="setAi('medium')">মাঝারি</button>
-          <button id="lvlHard" type="button" class="ai-lvl active" onclick="setAi('hard')">অনেক কঠিন</button>
+          <button id="lvlHard" type="button" class="ai-lvl active" onclick="setAi('hard')">কঠিন</button>
         </div>
-        <button type="button" class="primary-btn ai-btn" onclick="startAi()">কম্পিউটারের সাথে খেলা শুরু করুন</button>
+        <button type="button" class="primary-btn ai-btn" onclick="startAi()">খেলা শুরু করুন</button>
       </div>
 
       <div id="errBox" class="err-msg"></div>
@@ -946,14 +946,14 @@
         </div>
 
         <div id="penHelp" class="pen-help" style="display:none;">
-          3D কাঠের বেঞ্চে নিজের 3D কলম টেনে পেছনে নিন ও ছেড়ে দিন। বেঞ্চের বাইরে পড়ে গেলে বা HP ০ হলে প্রতিপক্ষ জিতবে!
+          3D কাঠের বেঞ্চে নিজের 3D কলম টেনে পেছনে নিন ও ছেড়ে দিন। বেঞ্চের বাইরে পড়ে গেলে প্রতিপক্ষ জিতবে!
         </div>
       </div>
 
       <div class="footer-btns">
         <button type="button" class="btn" onclick="backToThreeGames()">← ৩ গেইম</button>
         <button id="pauseBtn" type="button" class="btn" onclick="togglePause()">⏸️ Pause</button>
-        <button type="button" class="btn" onclick="restartMatch()">🔄 আবার খেলুন</button>
+        <button type="button" class="btn" onclick="restartMatch()">🔄 AGAIN</button>
       </div>
     </div>
   </div>
@@ -966,7 +966,7 @@
       <div id="modalScoreSummary" class="modal-score-summary"></div>
       <div class="modal-actions">
         <button type="button" class="btn" style="flex:1;" onclick="backToThreeGames()">৩ গেইম</button>
-        <button type="button" class="primary-btn" style="flex:1;padding:10px;font-size:13px;" onclick="restartMatch()">আবার খেলুন</button>
+        <button type="button" class="primary-btn" style="flex:1;padding:10px;font-size:13px;" onclick="restartMatch()">AGAIN</button>
       </div>
     </div>
     <div class="modal-made-by">MADE BY LABIB</div>
@@ -1095,7 +1095,7 @@
       const badgeEl = document.getElementById('selectedGameBadge');
       if (gameType === 'dots') {
         document.getElementById('mainTitle').textContent = 'Dots & Boxes';
-        document.getElementById('mainSub').innerHTML = 'আপনি: <span class="purple">বেগুনী</span> • শক্তিশালী AI: <span class="yellow">হলুদ</span>';
+        document.getElementById('mainSub').innerHTML = 'YOU: <span class="purple">বেগুনী</span> • কম্পিউটার: <span class="yellow">হলুদ</span>';
         badgeEl.innerHTML = '🟦 নির্বাচিত গেইম: <span class="purple">Dots &amp; Boxes</span>';
         syncSliders();
       } else if (gameType === 'ttt') {
@@ -1401,16 +1401,16 @@
         const moves = getAllAvailableMoves();
         if (!moves.length) return;
         const pick = moves[Math.floor(Math.random() * moves.length)];
-        showToast('সময় শেষ! অটোমেটিক চাল দেওয়া হয়েছে।');
+        showToast('সময় শেষ! স্বয়ংক্রিয় চাল দেওয়া হয়েছে।');
         await doMove(pick.type, pick.r, pick.c, turn);
       } else if (selectedGame === 'ttt') {
         const emptyIdx = tttCells.map((v, idx) => (v === 0 ? idx : -1)).filter(i => i !== -1);
         if (!emptyIdx.length) return;
         const pickIdx = emptyIdx[Math.floor(Math.random() * emptyIdx.length)];
-        showToast('সময় শেষ! অটোমেটিক চাল দেওয়া হয়েছে।');
+        showToast('সময় শেষ! স্বয়ংক্রিয় চাল দেওয়া হয়েছে।');
         await doTttMove(pickIdx, turn);
       } else if (selectedGame === 'pen' && !penMoving) {
-        showToast('সময় শেষ! অটোমেটিক 3D কলম ছোড়া হচ্ছে।');
+        showToast('সময় শেষ! স্বয়ংক্রিয় 3D কলম ছোড়া হচ্ছে।');
         launchRandomPenForTurn(turn);
       }
     }
@@ -1509,7 +1509,7 @@
       myRole = 1;
       roomId = null;
       const p1 = getName('আপনি');
-      const p2 = aiLevel === 'hard' ? 'কম্পিউটার (অনেক কঠিন)' : aiLevel === 'medium' ? 'কম্পিউটার (মাঝারি)' : 'কম্পিউটার (সহজ)';
+      const p2 = aiLevel === 'hard' ? 'কম্পিউটার (কঠিন)' : aiLevel === 'medium' ? 'কম্পিউটার (মাঝারি)' : 'কম্পিউটার (সহজ)';
       resetState(rows, cols, [
         { id: 1, name: p1 },
         { id: 2, name: p2 }
